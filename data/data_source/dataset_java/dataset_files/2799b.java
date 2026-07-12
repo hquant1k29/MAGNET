@@ -1,0 +1,37 @@
+public class GPTCloneBench  {
+
+public static void main (String [] args)  {
+	
+    HashMap < Character, Integer > hm = new HashMap < Character, Integer > ();
+		
+    System.out.println ("Please enter the String:");
+		
+    Scanner sc = new Scanner (System.in);
+		
+    String s1 = sc.nextLine ();
+		
+    for (int i = 0;
+		
+    i < s1.length ();
+		 i ++)  {
+		
+        if (! hm.containsKey (s1.charAt (i)))  {
+			
+            hm.put (s1.charAt (i), 1);
+				
+        
+			} else  {
+			
+            hm.replace (s1.charAt (i), hm.get (s1.charAt (i)) + 1);
+				
+        
+			}
+    
+		}
+    System.out.println ("The Characters are:" + hm);
+		
+
+	}
+
+
+}

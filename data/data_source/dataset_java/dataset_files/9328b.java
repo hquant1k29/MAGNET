@@ -1,0 +1,28 @@
+public class GPTCloneBench  {
+
+ public static boolean isAvailable (String urlString) throws MalformedURLException, IOException  {
+	
+    URL url = new URL (urlString);
+		
+    HttpURLConnection connection = (HttpURLConnection) url.openConnection ();
+		
+    connection.setRequestProperty ("Connection", "close");
+		
+    connection.setConnectTimeout (10000);
+		
+    connection.connect ();
+		
+    int statusCode = connection.getResponseCode ();
+		
+    if (statusCode == 200)  {
+		
+        return true;
+			
+    
+		} else return false;
+		
+
+	}
+
+
+}

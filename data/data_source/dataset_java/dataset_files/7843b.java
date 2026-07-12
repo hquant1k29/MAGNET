@@ -1,0 +1,34 @@
+public class GPTCloneBench  {
+
+  public void run ()  {
+	
+    boolean proceed = true;
+		
+    while(proceed)  {
+		
+        try  {
+			
+            for (int i = 0;
+				 i < 2;
+				 i++) {
+				
+                System.out.println ("tic");
+					
+            
+				}
+            proceed = false;
+				
+        
+			} catch (Exception e)  {
+			
+            e.printStackTrace();
+				
+        
+			}
+    
+		}
+
+	}
+
+
+}

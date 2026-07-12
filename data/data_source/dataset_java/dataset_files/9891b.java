@@ -1,0 +1,41 @@
+public class GPTCloneBench  {
+
+public static String myTrim (String input, String list)  {
+	
+    String r = "";
+		
+    int i = 0;
+		
+    while (i < input.length())  {
+		
+        int k = 0;
+			 
+        while (k < list.length())  {
+			
+            if (input.charAt(i) == list.charAt(k))  {
+				
+                break;
+					
+            
+				}
+            k++;
+				
+        
+			}
+        if (k == list.length())  {
+			
+            r += input.charAt(i);
+				
+        
+			}
+        i++;
+			
+    
+		}
+    return r;
+		
+
+	}
+
+
+}

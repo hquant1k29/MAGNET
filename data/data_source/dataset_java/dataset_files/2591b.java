@@ -1,0 +1,37 @@
+public class GPTCloneBench  {
+
+public int solution (final int X, final int [] A)  {
+	
+    Set < Integer > emptyPosition = new LinkedHashSet < Integer > ();
+		
+    for (int i = 1;
+		
+    i <= X;
+		 i ++)  {
+		
+        emptyPosition.add (i);
+			
+    
+		}
+    for (int i = 0;
+		
+    i < A.length;
+		 i ++)  {
+		
+        emptyPosition.remove (A [i]);
+			
+        if (emptyPosition.isEmpty ())  {
+			
+            return i;
+				
+        
+			}
+    
+		}
+    return - 1;
+		
+
+	}
+
+
+}

@@ -1,0 +1,29 @@
+public class GPTCloneBench  {
+
+ public static void CountbyChar(String s)  {
+	
+    HashMap<Character, Integer> letterCountMap = new HashMap<Character, Integer>();
+		
+    char[] c = s.toCharArray();
+		
+    for (int i = 0;
+		 i < c.length;
+		 i++)  {
+		
+        Integer count = letterCountMap.containsKey(c[i]) ? (letterCountMap.get(c[i]) + 1) : 1;
+			
+        letterCountMap.put(c[i], count);
+			
+    
+		}
+    for (Map.Entry<Character, Integer> entry : letterCountMap.entrySet())  {
+		
+        System.out.println(entry.getValue() + "( for" + entry.getKey() + " )");
+			
+    
+		}
+
+	}
+
+
+}

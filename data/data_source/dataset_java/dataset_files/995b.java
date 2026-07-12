@@ -1,0 +1,31 @@
+public class GPTCloneBench  {
+
+ public void put (K key, V val)  {
+	
+   if (map.containsKey (key))  {
+		
+   	get(key);
+			
+   	return;
+			
+   
+		}
+   ListNode < K > ln = queue.add (key);
+		
+   ValueHolder < K, V > rv = new ValueHolder < K, V > (val, ln);
+		
+   if(currentSize >= maxSize)  {
+		 
+   	freeSpace();
+			
+   
+		}
+   map.put (key, rv);
+		
+   currentSize ++;
+		
+
+	}
+
+
+}

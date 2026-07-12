@@ -1,0 +1,41 @@
+public class GPTCloneBench  {
+
+ public void sort (int [] input)  {
+	
+    for (int i = 0;
+		 i < input.length - 1;
+		 i++)  {
+		
+        int pivot = input[i];
+			
+        int k = i + 1;
+			
+        int nxtVal = input[k];
+			
+        while (input[k - 1] > nxtVal)  {
+			
+            input[k] = pivot;
+				 
+            input[k - 1] = nxtVal;
+				 
+            k--;
+				
+            if (k == 0) break;
+				
+        
+			}
+    
+		}
+    System.out.println ("Medium sorting is done and the result is :");
+		
+    for (int i : input)  {
+		
+        System.out.print (i + ",");
+			
+    
+		}
+
+	}
+
+
+}

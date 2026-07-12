@@ -1,0 +1,43 @@
+public class GPTCloneBench  {
+
+ public static void main (String [] args)  {
+	
+    double twoTo10 = 1024;
+		
+    double sum210 = 0;
+		
+    for (int i = 1;
+		 i <= 1000;
+		 i += 2)  {
+		
+        sum210 += Math.pow (i, i);
+			
+        sum210 %= twoTo10;
+			
+    
+		}
+    double fiveTo10 = 9_765_625;
+		
+    double sum510 = 0;
+		
+    for (int i = 1;
+		 i <= 1000;
+		 i += 5)  {
+		
+        sum510 += Math.pow (i, i);
+			
+        sum510 %= fiveTo10;
+			
+    
+		}
+    double tenTo10 = 10_000_000_000L;
+		
+    double answer = (sum210 * inverse (fiveTo10, twoTo10) * fiveTo10 + sum510 * inverse (twoTo10, fiveTo10) * twoTo10) % tenTo10;
+		
+    System.out.println (answer);
+		
+
+	}
+
+
+}

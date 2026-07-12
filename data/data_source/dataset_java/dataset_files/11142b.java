@@ -1,0 +1,30 @@
+public class GPTCloneBench  {
+
+ public static int binarySearch(int anArray[], int first, int last, int value)  {
+	
+    int mid;
+		
+    while (first <= last)  {
+		
+        mid = first + (last - first) / 2;
+			
+        if (value == anArray[mid])  {
+			
+            return mid;
+				
+        
+			} else if (value < anArray[mid])
+            last = mid - 1;
+			
+        else
+            first = mid + 1;
+			
+    
+		}
+    return -1;
+		
+
+	}
+
+
+}

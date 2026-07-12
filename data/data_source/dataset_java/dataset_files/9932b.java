@@ -1,0 +1,49 @@
+public class GPTCloneBench  {
+
+  public int solution(final int X, final int [] A)  {
+	
+      int[] used = new int[X+1];
+		
+      for (int i = 0;
+		 i < used.length;
+		 i++)  {
+		
+          used[i] = 0;
+			
+      
+		}
+      for (int i = 0;
+		 i < A.length;
+		 i++)  {
+		
+          used[A[i]] = 1;
+			
+          int j;
+			
+          for (j = 1;
+			 j < used.length;
+			 j++)  {
+			
+              if(used[j]==0)  {
+				
+                 break;
+					
+              
+				}
+          
+			}
+          if (j == X)  {
+			
+              return i;
+				
+          
+			}
+      
+		}
+      return -1;
+		
+
+	}
+
+
+}

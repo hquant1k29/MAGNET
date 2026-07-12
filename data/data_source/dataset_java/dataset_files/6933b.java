@@ -1,0 +1,46 @@
+public class GPTCloneBench  {
+
+ public static boolean isBalanced (String str)  {
+	boolean result = false;
+		
+    if (str.length () < 2) return false;
+		
+    Stack < Character > stack = new Stack < > ();
+		
+    for (int i = 0;
+		 i < str.length ();
+		 i++)  {
+		
+        char ch = str.charAt(i);
+			
+        if (parenthesesMapRight.containsKey(ch))  {
+			
+            if (stack.isEmpty() || parenthesesMapLeft.get(stack.pop()) != str.charAt(i))  {
+				
+                return false;
+					
+            
+				} else  {
+				
+                result =  true;
+					
+            
+				}
+        
+			} else if (parenthesesMapLeft.containsKey(ch))  {
+			
+            stack.push(str.charAt(i));
+				
+        
+			}
+    
+		}
+    if (! stack.isEmpty()) return false;
+		 
+    return result;
+		
+
+	}
+
+
+}

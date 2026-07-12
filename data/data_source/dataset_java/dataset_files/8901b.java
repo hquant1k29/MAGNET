@@ -1,0 +1,25 @@
+public class GPTCloneBench  {
+
+ public static void main (String [] args)  {
+	
+    String str = "my name is khan";
+		
+    String words [] = str.split ("\\s");
+		
+    StringBuilder capitalizedWord = new StringBuilder();
+		
+    for (String word : words)  {
+		
+        char capLetter = Character.toUpperCase(word.charAt(0));
+			
+        capitalizedWord.append(capLetter).append(word.substring(1)).append(" ");
+			
+    
+		}
+    System.out.println(capitalizedWord);
+		
+
+	}
+
+
+}

@@ -1,0 +1,28 @@
+public class GPTCloneBench  {
+
+public static String replacer (StringBuffer outBuffer)  {
+	
+    String data = outBuffer.toString ();
+		
+    try  {
+		
+        data = data.replace ("%", "%25");
+			
+        data = data.replaceAll ("\\+", "%2B");
+			
+        data = URLDecoder.decode (data, "utf-8");
+			
+    
+		} catch (Exception e)  {
+		
+        e.printStackTrace ();
+			
+    
+		}
+    return data;
+		
+
+	}
+
+
+}

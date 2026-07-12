@@ -1,0 +1,26 @@
+public class GPTCloneBench  {
+
+public String getName (String value)  {
+	
+    boolean negative = value.charAt(0) == '-';
+		
+    value = value.replace("-", "");
+		
+    int decimals = value.indexOf (".");
+		    String decimalValue = decimals >= 0 ? value.split("\\.")[1] : null;
+		
+    
+    String name = "".equals(processor.getName (value)) ? ZERO_TOKEN : processor.getName (value);
+		
+    name = negative ? MINUS.concat (SEPARATOR).concat (name) : name;
+		
+    name = decimalValue != null && !decimalValue.isEmpty() ? name.concat (SEPARATOR).concat (UNION_AND).concat (SEPARATOR).concat (processor.getName (decimalValue)).concat (SEPARATOR).concat (SCALE.getName(decimalValue.length()*-1)) : name;
+		
+    
+    return name;
+		
+
+	}
+
+
+}

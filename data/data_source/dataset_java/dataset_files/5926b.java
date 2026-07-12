@@ -1,0 +1,33 @@
+public class GPTCloneBench  {
+
+static String transpose (String s, int rows, int columns)  {
+	
+    int n = s.length ();
+		
+    if (rows * columns != n) throw new IllegalArgumentException ();
+		
+    StringBuilder sb = new StringBuilder ();
+		 
+    int j;
+		 
+    for (int i = 0;
+		 i < n - 1;
+		 i ++) {
+		 
+        j = i*columns;
+			
+        if (j >= n) j -= (n-1);
+			 
+        sb.append (s.charAt (j));
+			 
+    
+		}
+    sb.append (s.charAt (n - 1));
+		 
+    return sb.toString ();
+		
+
+	}
+
+
+}

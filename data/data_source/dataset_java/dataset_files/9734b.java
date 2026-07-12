@@ -1,0 +1,33 @@
+public class GPTCloneBench  {
+
+public static void main (String [] args) throws ParseException  {
+	
+    String st1 = "2015-07-24T09:39:14.000Z";
+		
+    String st2 = "2015-07-24T09:45:44.000Z";
+		
+    int firstIndex = st1.indexOf("T") + 1;
+		
+    int secondIndex = st1.indexOf(".0");
+		
+    String time1 = st1.substring (firstIndex, secondIndex);
+		
+    firstIndex = st2.indexOf("T") + 1;
+		
+    secondIndex = st2.indexOf(".0");
+		
+    String time2 = st2.substring (firstIndex, secondIndex);
+		
+    SimpleDateFormat simpleDateFormat = new SimpleDateFormat ("HH:mm");
+		
+    Date dateTime1 = simpleDateFormat.parse (time1);
+		
+    Date dateTime2 = simpleDateFormat.parse (time2);
+		
+    System.out.println (dateTime1.after (dateTime2));
+		
+
+	}
+
+
+}

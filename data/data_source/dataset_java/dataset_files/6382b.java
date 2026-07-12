@@ -1,0 +1,41 @@
+public class GPTCloneBench  {
+
+ public static void throwException (String className) throws CheckedException, UncheckedException  {
+	
+    try  {
+		
+        Class < ? > exceptionClass = Class.forName (className);
+			
+        if (CheckedException.class.isAssignableFrom (exceptionClass))  {
+			
+            throw (CheckedException) exceptionClass.asSubclass (CheckedException.class).newInstance();
+				
+        
+			} else if (UncheckedException.class.isAssignableFrom (exceptionClass))  {
+			
+            throw (UncheckedException) exceptionClass.asSubclass (UncheckedException.class).newInstance();
+				
+        
+			} else  {
+			
+            throw new IllegalArgumentException ("Not a valid exception type: " + exceptionClass.getName ());
+				
+        
+			}
+    
+		} catch (ClassNotFoundException e)  {
+		
+        throw new IllegalArgumentException (e);
+			
+    
+		} catch (InstantiationException | IllegalAccessException e)  {
+		
+        throw new IllegalStateException (e);
+			
+    
+		}
+
+	}
+
+
+}

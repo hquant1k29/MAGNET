@@ -1,0 +1,41 @@
+public class GPTCloneBench  {
+
+public static void pack(String sourceDirPath, String zipFilePath) throws IOException  {
+	
+    Path p = Paths.get(zipFilePath);
+		
+    if (!Files.exists(p)) Files.createFile(p);
+		
+    Path pp = Paths.get(sourceDirPath);
+		
+    try (ZipOutputStream zs = new ZipOutputStream(Files.newOutputStream(p));
+		
+        Stream<Path> paths = Files.walk(pp).filter(Files::isRegularFile))  {
+		
+        paths.forEach(path ->  {
+			
+            try  {
+				
+                zs.putNextEntry(new ZipEntry(pp.relativize(path).toString()));
+					
+                Files.copy(path, zs);
+					
+                zs.closeEntry ();
+					
+            
+				} catch (IOException e)  {
+				
+                e.printStackTrace();
+					
+            
+				}
+        
+			});
+			
+    
+		}
+
+	}
+
+
+}

@@ -1,0 +1,27 @@
+public class GPTCloneBench  {
+
+ public static void shuffle (Object [] a)  {
+	
+    int n = a.length;
+		
+    for (int i = 0;
+		 i < n;
+		 i++)  {
+		
+        int dif = n-i;
+			
+        int r =  (int)(Math.random() * dif) + i;
+			
+        Object temp = a[i];
+			 
+        a[i] = a[r];
+			
+        a[r] = temp;
+			
+    
+		}
+
+	}
+
+
+}

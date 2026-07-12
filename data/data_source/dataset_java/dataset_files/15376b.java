@@ -1,0 +1,21 @@
+public class GPTCloneBench  {
+
+public static BufferedImage scale(BufferedImage sbi, int imageType, int dWidth, int dHeight, double fWidth, double fHeight)  {
+	
+    BufferedImage dbi = new BufferedImage(dWidth, dHeight, imageType);
+		
+    Graphics2D g2d = dbi.createGraphics();
+		
+    g2d.setRenderingHint(RenderingHints.KEY_INTERPOLATION,RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+		
+    g2d.drawImage(sbi, 0, 0, dWidth, dHeight, null);
+		
+    g2d.dispose();
+		
+    return dbi;
+		
+
+	}
+
+
+}

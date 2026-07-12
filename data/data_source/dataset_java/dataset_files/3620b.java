@@ -1,0 +1,23 @@
+public class GPTCloneBench  {
+
+ private BSTNode mirrorView(BSTNode node)  {
+	
+    if (node == null) return node;
+		
+    BSTNode temp = node.left;
+		
+    node.left = node.rigth;
+		
+    node.rigth = temp;
+		
+    mirroeView (node.left);
+		
+    mirroeView (node.rigth);
+		
+    return node;
+		
+
+	}
+
+
+}

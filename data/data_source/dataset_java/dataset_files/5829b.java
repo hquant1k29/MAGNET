@@ -1,0 +1,19 @@
+public class GPTCloneBench  {
+
+public void run ()  {
+	
+    System.out.println (ARRAY_ELEMENTS [index]);
+		
+    index --;
+		
+    if (index < 0)  {
+		
+        utilTimer.cancel ();
+			
+    
+		}
+
+	}
+
+
+}

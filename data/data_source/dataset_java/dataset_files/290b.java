@@ -1,0 +1,48 @@
+public class GPTCloneBench  {
+
+ public static void main(String[] args)  {
+	
+	Scanner scan = new Scanner (System.in);
+		
+	int numOfItems = 20, maxItems = 0;
+		
+	String arrayOfNames [] = new String[numOfItems];
+		
+	String Temp = "";
+			for(int i = 0;
+		 i < arrayOfNames.length;
+		 i++)  {
+		
+	    System.out.print("Enter item " + (i + 1) + ": ");
+			
+	    Temp = scan.nextLine();
+			
+	    if(Temp.equals(arrayOfNames[0]))  {
+			
+		maxItems = i;
+				
+		break;
+				
+	    
+			} else  {
+			
+		arrayOfNames[i] = Temp;
+				
+	    
+			}
+	
+		}
+	for(int j = 0;
+		 j < maxItems;
+		 j++)  {
+		
+	    System.out.print("Item #" + (j + 1) + ": ");
+			
+	    System.out.println(arrayOfNames[j] + "\n");
+			
+	
+		}
+	}
+
+
+}

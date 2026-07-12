@@ -1,0 +1,43 @@
+public class GPTCloneBench  {
+
+ public int solution(int X, int[] A)  {
+	
+    int size = A.length;
+		
+    int[] incrementalCheck = new int[X];
+		
+    int count = 0;
+		
+    int index = -1;
+		
+    for (int i = 0;
+		 i < size;
+		 i++)  {
+		
+        int element = A[i];
+			
+        if (element <= X && incrementalCheck[element - 1] == 0)  {
+			
+            incrementalCheck[element - 1]++;
+				
+            count++;
+				
+        
+			}
+        if (count == X)  {
+			
+            index = i;
+				
+            break;
+				
+        
+			}
+    
+		}
+    return index;
+		
+
+	}
+
+
+}

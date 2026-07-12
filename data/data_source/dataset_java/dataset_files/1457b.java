@@ -1,0 +1,23 @@
+public class GPTCloneBench  {
+
+public static void main (String [] args) throws InterruptedException  {
+	
+    while (makeMore)  {
+		
+        new Leakee (2).check ();
+			
+    
+		}
+    while (true)  {
+		
+        Thread.sleep (2000);
+			
+        System.out.println ("memory=" + Runtime.getRuntime ().totalMemory () + " / " + Runtime.getRuntime ().freeMemory ());
+			
+    
+		}
+
+	}
+
+
+}

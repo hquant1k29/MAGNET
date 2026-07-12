@@ -1,0 +1,41 @@
+public class GPTCloneBench  {
+
+ public int solution (final int X, final int [] A)  {
+	 
+	  Set < Integer > emptyPosition = new TreeMap < Integer, Boolean >();
+		 
+	  for (int i = X;
+		
+	  i >= 1;
+		 i --)  {
+		
+	      emptyPosition.put (i, false);
+			
+	  
+		}
+	  for (int i = 0;
+		
+	  i < A.length;
+		 i ++)  {
+		
+	      if (emptyPosition.containsKey(A[i]))  {
+			
+		  emptyPosition.remove (A [i]);
+				
+	      
+			}
+	      if (emptyPosition.size () == 0)  {
+			
+		  return i;
+				
+	      
+			}
+	  
+		}
+	  return - 1;
+		
+
+	}
+
+
+}

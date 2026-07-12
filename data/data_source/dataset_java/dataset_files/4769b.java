@@ -1,0 +1,30 @@
+public class GPTCloneBench  {
+
+public static String interleave (String us, String them)  {
+	
+    char [] c = us.toCharArray ();
+		
+    char [] d = them.toCharArray ();
+		
+    StringBuffer result = new StringBuffer ();
+		
+    int maxLength = Math.max (c.length, d.length);
+		
+    for (int i = 0;
+		
+    i < maxLength;
+		 i ++)  {
+		
+        if (i < c.length) result.append (c [i]);
+			
+        if (i < d.length) result.append (d [i]);
+			
+    
+		}
+    return result.toString ();
+		
+
+	}
+
+
+}

@@ -1,0 +1,40 @@
+# Ignore Python cache files
+__pycache__/
+*.pyc
+
+# Ignore environment folders
+.env/
+venv/
+
+# Ignore Visual Studio Code settings
+.vscode/
+
+# Ignore the benchmark dataset folder
+/benchmark/
+
+# Dataset is intentionally tracked in this Kaggle-ready repository.
+/data/BCB_builder/
+/data/GCJ_builder/
+
+/out/
+/out_gat/
+/out_gcn/
+/out_gcn_without_weight/
+/out_gmn/
+/.conda/
+/.idea/
+/tmp/
+/cache/
+
+
+/run/q1/out/
+/run/q2/out/
+/run/q3/out/
+
+/out_ggnn/
+semantic_graph_code_clone.tar.gz
+/bin/
+/conda-meta/
+/include/
+
+

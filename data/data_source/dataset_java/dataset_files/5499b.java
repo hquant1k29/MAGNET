@@ -1,0 +1,43 @@
+public class GPTCloneBench  {
+
+public static void main (String args [])  {
+	
+    inp = new Scanner (System.in);
+		
+    String str = inp.nextLine ();
+		
+    List < Character > arrlist = new ArrayList < Character > ();
+		
+    for (int i = 0;
+		
+    i < str.length ();
+		 i ++)  {
+		
+        arrlist.add (str.charAt (i));
+			
+    
+		}
+    Map < Character, Integer > map = new HashMap < Character, Integer > ();
+		
+    for (int i = 0;
+		
+    i < str.length ();
+		 i ++)  {
+		
+        int freq = Collections.frequency (arrlist, str.charAt (i));
+			
+        map.put (str.charAt (i),freq);
+			
+    
+		}
+    for (Entry < Character, Integer > pair : map.entrySet ())  {
+		
+        System.out.println ("Frequency of " + pair.getKey () + "  is:   " + pair.getValue ());
+			
+    
+		} 
+
+	}
+
+
+}

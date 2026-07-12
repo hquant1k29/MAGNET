@@ -1,0 +1,46 @@
+public class GPTCloneBench  {
+
+ public static void printTable (String [] countries, int [] populations)  {
+	
+    if (countries.length == 0 || populations.length == 0 || countries.length != populations.length)  {
+		
+        return;
+			
+    
+		}
+    int longestCountry = 0;
+		
+    int longestPop = 0;
+		
+    for (int i = 0;
+		 i < countries.length;
+		 i++)  {
+		
+        if (longestCountry < countries[i].length())  {
+			
+            longestCountry = countries[i].length();
+				
+        
+			}
+        if (longestPop < Integer.toString(populations[i]).length())  {
+			
+            longestPop = Integer.toString(populations[i]).length();
+				
+        
+			}
+    
+		}
+    for (int i = 0;
+		
+    i < countries.length;
+		 i ++)  {
+		
+        System.out.printf ("%-" + longestCountry + "s | %" + longestPop + "d%n", countries [i], populations [i]);
+			
+    
+		}
+
+	}
+
+
+}

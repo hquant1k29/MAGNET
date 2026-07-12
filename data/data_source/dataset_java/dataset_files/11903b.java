@@ -1,0 +1,53 @@
+public class GPTCloneBench  {
+
+ public void put (Key key, Value val)  {
+	
+    if (map.containsKey(key))  {
+		
+        put (key, val);
+			
+        return;
+			
+    
+		}
+    if (currentSize + val.getSize() > maxSize)  {
+		
+        freeSpace();
+			
+        while (currentSize + val.getSize() > maxSize)  {
+			
+            freeSpace();
+				
+        
+			}
+    
+		}
+    if (map.size() < maxSize)  {
+		
+        synchronized (this)  {
+			
+            queue.add (key);
+				
+            map.put (key, val);
+				
+            currentSize += val.getSize();
+				
+            return;
+				
+        
+			}
+    
+		}
+    else  {
+		
+        freeSpace ();
+			
+        put (key, val);
+			
+    
+		}
+
+	}
+
+
+}

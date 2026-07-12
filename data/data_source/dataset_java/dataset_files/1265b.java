@@ -1,0 +1,31 @@
+public class GPTCloneBench  {
+
+private XSSFFont transform (HSSFFont fontOld)  {
+	
+    XSSFFont fontNew = this.workbookNew.createFont ();
+		
+    fontNew.setBold (fontOld.getBold ());
+		
+    fontNew.setCharSet (fontOld.getCharSet ());
+		
+    fontNew.setColor (fontOld.getColor ());
+		
+    fontNew.setFontName (fontOld.getFontName ());
+		
+    fontNew.setFontHeight (fontOld.getFontHeight ());
+		
+    fontNew.setItalic (fontOld.getItalic ());
+		
+    fontNew.setStrikeThrough (fontOld.getStrikeThrough ());
+		
+    fontNew.setTypeOffset (fontOld.getTypeOffset ());
+		
+    fontNew.setUnderline (fontOld.getUnderline ());
+		
+    return fontNew;
+		
+
+	}
+
+
+}

@@ -1,0 +1,53 @@
+public class GPTCloneBench  {
+
+ public boolean equals(Object obj)  {
+	
+    if (this == obj)  {
+		
+        return true;
+			 
+    
+		} else if (obj instanceof Connection)  {
+		
+        Connection other = (Connection) obj;
+			
+        if (!(this.dstAddr == null ? other.dstAddr == null : this.dstAddr.equals(other.dstAddr)))  {
+			
+            return false;
+				
+        
+			} else if (this.dstPort != other.dstPort)  {
+			
+            return false;
+				
+        
+			} else if (!(this.protocol == null ? other.protocol == null : this.protocol.equals(other.protocol)))  {
+			
+            return false;
+				
+        
+			} else if (!(this.srcAddr == null ? other.srcAddr == null : this.srcAddr.equals(other.srcAddr)))  {
+			
+            return false;
+				
+        
+			} else if (this.srcPort != other.srcPort)  {
+			
+            return false;
+				
+        
+			}
+        return true;
+			
+    
+		} else  {
+		
+        return false;
+			
+    
+		}
+
+	}
+
+
+}

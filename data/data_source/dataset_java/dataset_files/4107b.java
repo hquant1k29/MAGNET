@@ -1,0 +1,33 @@
+public class GPTCloneBench  {
+
+public void actionPerformed(ActionEvent e)  {
+	
+    int x = (int) (Math.random () * getWidth());
+		
+    int y = (int) (Math.random () * getHeight());
+		
+    int size = (int) (Math.random () * (getWidth () / 4 + getHeight () / 4) /2);
+		
+    if (x + size > getWidth())  {
+		
+        x = getWidth () - size;
+			
+    
+		}
+    if (y + size > getHeight())  {
+		
+        y = getHeight () - size;
+			
+    
+		}
+    Color color = new Color ((int) (Math.random () * 255), (int) (Math.random () * 255), (int) (Math.random () * 255));
+		
+    lstShapes.add(new MyRectangle(x, y, size, size, color));
+		
+    repaint ();
+		
+
+	}
+
+
+}

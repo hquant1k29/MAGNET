@@ -1,0 +1,67 @@
+public class GPTCloneBench  {
+
+public static void main (String [] args)  {
+	
+    double [] [] data =  {
+		 {
+			97, 36, 79
+			},  {
+			94, 74, 60
+			},  {
+			68, 76, 58
+			},  {
+			64, 87, 56
+			},  {
+			68, 27, 73
+			},  {
+			74, 99, 42
+			},  {
+			7, 93, 87
+			},  {
+			51, 69, 40
+			},  {
+			38, 23, 33
+			},  {
+			57, 86, 31
+			}
+		};
+    int columns = data[0].length;
+		
+    double dataArray [] = new double [data.length * columns];
+		
+    for (int x = 0;
+		 
+    x < data.length;
+		 x ++)  {
+		
+        for (int y = 0;
+			 
+        y < data[x].length;
+			 y ++)  {
+			
+            dataArray[x * columns + y] = data[x][y];
+				
+        
+			}
+    
+		}
+    for (int i = 0;
+		 
+    i < dataArray.length;
+		 i ++)  {
+		
+        System.out.print (dataArray [i] + " ");
+			
+        if ((i + 1) % 3 == 0)  {
+			
+            System.out.println ();
+				
+        
+			}
+    
+		}
+
+	}
+
+
+}

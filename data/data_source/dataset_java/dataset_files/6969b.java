@@ -1,0 +1,37 @@
+public class GPTCloneBench  {
+
+public static void main(String [] args) throws IOException  {
+	
+    File file = new File("big.jar");
+		
+    FileOutputStream fos = new FileOutputStream(file);
+		
+    ZipOutputStream zos = new ZipOutputStream(fos);
+		
+    zos.putNextEntry(new ZipEntry("resource.txt"));
+		
+    zos.write("not too much in here".getBytes());
+		
+    zos.closeEntry();
+		
+    zos.putNextEntry(new ZipEntry("largeFile.out"));
+		
+    for (int i = 0;
+		 i < 10000000;
+		 i++)  {
+		
+        zos.write((int) (Math.round (Math.random() * 100) + 20));
+			
+    
+		}
+    zos.closeEntry();
+		
+    zos.close();
+		
+    fos.close();
+		
+
+	}
+
+
+}

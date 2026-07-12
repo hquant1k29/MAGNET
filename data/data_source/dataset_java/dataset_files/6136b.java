@@ -1,0 +1,34 @@
+public class GPTCloneBench  {
+
+public static String toHexString (int bytes [])  {
+	
+    if (bytes == null)  {
+		
+        return null;
+			
+    
+		}
+    StringBuffer sb = new StringBuffer ();
+		
+    for (int iter = 0;
+		
+    iter < bytes.length;
+		 iter ++)  {
+		
+        int high = (int) ((bytes [iter] & 0xf0)>> 4);
+			
+        int low = (int) (bytes [iter] & 0x0f);
+			
+        sb.append (nibble2char (high));
+			
+        sb.append (nibble2char (low));
+			
+    
+		}
+    return sb.toString ();
+		
+
+	}
+
+
+}

@@ -1,0 +1,49 @@
+public class GPTCloneBench  {
+
+ public static void main (String [] args)  {
+	
+    String test = "The quick brown fox jumped over the lazy dog.";
+		
+    int countA = 0, countQ = 0, countZ = 0, countDot = 0;
+		
+    for (int i = 0;
+		
+    i < test.length ();
+		 i ++)  {
+		
+        switch (test.charAt (i))  {
+			
+            case 'a' :
+            case 'A' :
+                countA ++;
+				
+                break;
+				
+            case 'q' :
+            case 'Q' :
+                countQ ++;
+				
+                break;
+				
+            case 'z' :
+            case 'Z' :
+                countZ ++;
+				
+                break;
+				
+            case '.' :
+                countDot ++;
+				
+                break;
+				
+        
+			}
+    
+		}
+    System.out.printf ("%s%d%n%s%d%n%s%d%n%s%d", "A: ", countA, "Q: ", countQ, "Z: ", countZ, "Dot: ", countDot);
+		
+
+	}
+
+
+}

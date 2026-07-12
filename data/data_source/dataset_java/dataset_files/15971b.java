@@ -1,0 +1,44 @@
+public class GPTCloneBench  {
+
+ public static String compressBetter6(String str)  {
+	
+    StringBuilder compressedStr = new StringBuilder("");
+		
+    int count = 1;
+		
+    if (str != null && str.length() > 0)  {
+		
+        char currentChar = str.charAt(0);
+			
+        for (int i = 1;
+			 i < str.length();
+			 i++)  {
+			
+            if (str.charAt(i) == currentChar)  {
+				
+                count++;
+					
+            
+				} else  {
+				
+                compressedStr.append(String.valueOf(currentChar + count));
+					
+                currentChar = str.charAt(i);
+					
+                count = 1;
+					
+            
+				}
+        
+			}
+        compressedStr.append(String.valueOf(currentChar + count));
+			
+    
+		}
+    return compressedStr.toString();
+		
+
+	}
+
+
+}

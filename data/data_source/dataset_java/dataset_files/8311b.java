@@ -1,0 +1,27 @@
+public class GPTCloneBench  {
+
+     public static void main (String [] args)  {
+	
+        Scanner input = new Scanner (System.in);
+		
+        int num;
+		
+        while (true)  {
+		
+            System.out.println ("Enter a binary number: ");
+			
+            num = Integer.parseInt (input.nextLine ());
+			
+            if (num == -1) break;
+			
+            System.out.println (Integer.toString (num, 2));
+			
+        
+		}
+        System.out.println ("All set !");
+		
+
+	}
+
+
+}

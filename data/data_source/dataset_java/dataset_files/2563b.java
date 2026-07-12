@@ -1,0 +1,58 @@
+public class GPTCloneBench  {
+
+public byte [] read (File file) throws IOException, FileTooBigException  {
+	
+    if (file.length () > MAX_FILE_SIZE)  {
+		
+        throw new FileTooBigException (file);
+			
+    
+		}
+    ByteArrayOutputStream ous = null;
+		
+    InputStream ios = null;
+		
+    try  {
+		
+        ous = new ByteArrayOutputStream ();
+			
+        ios = new FileInputStream (file);
+			
+        byte [] buffer = new byte [4096];
+			
+        int bytesRead;
+			
+        while ((bytesRead = ios.read (buffer)) != - 1)  {
+			
+            ous.write (buffer, 0, bytesRead);
+				
+        
+			}
+    
+		} finally  {
+		
+        try  {
+			
+            if (ous != null) ous.close ();
+				
+        
+			} catch (IOException e)  {
+			
+        
+			}
+        try  {
+			
+            if (ios != null) ios.close ();
+				
+        
+			} catch (IOException e)  {
+			
+        
+			}
+    
+		}
+    return ous.toByteArray ();
+	}
+
+
+}

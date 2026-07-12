@@ -1,0 +1,26 @@
+public class GPTCloneBench  {
+
+  public CharSequence filter(CharSequence source, int start, int end, Spanned dest, int dstart, int dend)  {
+	
+        String newVal = dest.subSequence(0, dstart).toString() + dest.subSequence(dend, dest.length()).toString();
+		
+        Matcher matcher = mPattern.matcher(newVal);
+		
+        if (matcher.matches())
+            return null;
+		
+        else  {
+		
+            if (TextUtils.isEmpty(source))
+                return dest.subSequence(dstart, dend);
+			
+            else 
+                return "";
+			
+        
+		}
+
+	} 
+
+
+}

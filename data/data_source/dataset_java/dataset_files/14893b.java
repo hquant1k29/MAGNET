@@ -1,0 +1,41 @@
+public class GPTCloneBench  {
+
+ public static final int gcd(int a, int b)  {
+	
+        if (a == Integer.MIN_VALUE)  {
+		
+            if (b == Integer.MIN_VALUE) throw new IllegalArgumentException("gcd() is greater than Integer.MAX_VALUE");
+			
+            return (1 << Integer.numberOfTrailingZeros(Math.abs(b)));
+			
+        
+		}
+        if (b == Integer.MIN_VALUE) return 1 << Integer.numberOfTrailingZeros(Math.abs(a));
+		        a = Math.abs(a);
+		
+        b = Math.abs(b);
+		        if (a == 0) return b;
+		
+        if (b == 0) return a;
+		        int factorsOfTwoInA = Integer.numberOfTrailingZeros(a);
+		
+        int factorsOfTwoInB = Integer.numberOfTrailingZeros(b);
+		
+        int commonFactorsOfTwo = Math.min(factorsOfTwoInA, factorsOfTwoInB);
+		
+ 
+        a >>= factorsOfTwoInA;
+		
+        b >>= factorsOfTwoInB;
+		        for (int t;
+		 (t = a % b) != 0;
+		 a = b, b = t);
+		
+ 
+        return (b << commonFactorsOfTwo);
+		
+
+	}
+
+
+}

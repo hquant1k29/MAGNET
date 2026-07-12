@@ -1,0 +1,19 @@
+public class GPTCloneBench  {
+
+public Speedo manage (int speed)  {
+	
+    if (speed < getLowRange ())
+        return onLowTransition();
+		
+    
+    if (speed > getHighRange())
+        return onHighTransition();
+		
+    
+    return this;
+		
+
+	}
+
+
+}

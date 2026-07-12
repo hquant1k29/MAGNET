@@ -1,0 +1,10 @@
+anytree
+colorlog
+einops
+javalang
+networkx
+numpy
+scikit-learn
+tqdm
+tree_sitter
+treelib

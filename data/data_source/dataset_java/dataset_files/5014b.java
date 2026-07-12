@@ -1,0 +1,21 @@
+public class GPTCloneBench  {
+
+static String shuffle (String text)  {
+	
+    if (text.length () <= 1) return text;
+		
+    int split = text.length () / 2;
+		
+    String part1 = shuffle(text.substring (0, split));
+		
+    String part2 = shuffle(text.substring (split));
+		
+    if (Math.random () > 0.5) return part1 + part2;
+		
+    else return part2 + part1;
+		
+
+	}
+
+
+}

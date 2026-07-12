@@ -1,0 +1,23 @@
+public class GPTCloneBench  {
+
+public void start (Stage primaryStage)  {
+	
+    final HTMLEditor htmlEditor = new HTMLEditor ();
+		
+    primaryStage.setScene (new Scene (htmlEditor));
+		
+    primaryStage.show ();
+		
+    Node toolBar;
+		
+    while ((toolBar = htmlEditor.lookup (".tool-bar")) != null)  {
+		
+        ((Pane) toolBar.getParent ()).getChildren ().remove (toolBar);
+			
+    
+		}
+
+	}
+
+
+}

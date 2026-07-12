@@ -1,0 +1,29 @@
+public class GPTCloneBench  {
+
+public String inputStreamToString (InputStream inputStream) throws Exception  {
+	
+    String newLine = System.getProperty ("line.separator");
+		
+    BufferedReader reader = new BufferedReader (new InputStreamReader (inputStream));
+		
+    StringBuilder result = new StringBuilder (UTF_8);
+		
+    String line;
+		
+    boolean flag = false;
+		
+    while ((line = reader.readLine ()) != null)  {
+		
+        result.append (flag ? "\n" : "").append (line);
+			
+        flag = true;
+			
+    
+		}
+    return result.toString ();
+		
+
+	}
+
+
+}

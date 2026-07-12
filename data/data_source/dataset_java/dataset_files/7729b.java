@@ -1,0 +1,46 @@
+public class GPTCloneBench  {
+
+ public static void main (String [] args)  {
+	
+    List < String > list = new ArrayList < String > ();
+		
+    boolean stop = false;
+		
+    Scanner stdin = new Scanner (System.in);
+		
+    while(!stop)  {
+		
+        System.out.println ("Current list is " + list);
+			
+        System.out.println ("Add more? (y/n)");
+			
+        String answer = stdin.next ();
+			
+        if (answer.startsWith ("y"))  {
+			
+            System.out.println ("Enter : ");
+				
+            list.add (stdin.next ());
+				
+        
+			} else  {
+			
+            stop = true;
+				
+        
+			}
+    
+		}
+    stdin.close ();
+		
+    System.out.println ("List is " + list);
+		
+    String [] arr = list.toArray (new String [0]);
+		
+    System.out.println ("Array is " + Arrays.toString (arr));
+		
+
+	}
+
+
+}

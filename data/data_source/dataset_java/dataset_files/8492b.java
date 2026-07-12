@@ -1,0 +1,47 @@
+public class GPTCloneBench  {
+
+public void deleteRecursive (File path)  {
+	
+    File [] c = path.listFiles ();
+		
+    System.out.println ("Cleaning up folder:" + path.toString ());
+		
+    for (File file : c)  {
+		
+        if (file.isDirectory ())  {
+			
+            System.out.println ("Deleting directory:" + file.toString ());
+				
+            deleteRecursive (file);
+				
+            file.delete ();
+				
+        
+			} else  {
+			
+            boolean isDeleted= file.delete ();
+				
+            if (isDeleted) {
+				
+                System.out.println ("File deleted successfully:" + file.toString ());
+					
+            
+				}else  {
+				
+                System.out.println ("Error while deleting file:" + file.toString ());
+					
+            
+				}
+        
+			}
+    
+		}
+    path.delete ();
+		
+    System.out.println ("Directory deleted successfully:" + path.toString ());
+		
+
+	}
+
+
+}

@@ -1,0 +1,30 @@
+public class GPTCloneBench  {
+
+ public ResponseEntity<?>match(@PathVariable String matchId,@RequestBody String body, HttpServletRequest request, HttpServletResponse response)  {
+	
+        Product p;
+		
+        try {
+		
+            p = service.getProduct (request.getProductId ());
+			
+            if(p == null) {
+			
+                return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+				
+             
+			}
+            return new ResponseEntity (p, HttpStatus.OK);
+			
+        
+		}catch (Exception ex) {
+		
+            return new ResponseEntity<String>(HttpStatus.BAD_REQUEST);
+			
+        
+		}
+
+	}
+
+
+}

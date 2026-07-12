@@ -1,0 +1,12 @@
+public class GPTCloneBench  {
+
+ 
+public static boolean isAnagram(String s1, String s2)  {
+	
+    return new HashSet<>(Arrays.asList(s1.split(""))).equals(new HashSet<>(Arrays.asList(s2.split(""))));
+		
+
+	}
+
+
+}

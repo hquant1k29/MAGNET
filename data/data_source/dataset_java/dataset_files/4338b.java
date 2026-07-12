@@ -1,0 +1,26 @@
+public class GPTCloneBench  {
+
+public void serialize (final Object bean, final JsonGenerator jgen, final SerializerProvider provider) throws IOException, JsonGenerationException  {
+	
+    jgen.writeStartObject ();
+		
+    if (_propertySetId != null)  {
+		
+        serializeFieldsFiltered (bean, jgen, provider);
+			
+    
+		} else  {
+		
+        serializeItems (bean, jgen, provider);
+			
+    
+		}
+    serializerListener.postSerialization (bean, jgen);
+		
+    jgen.writeEndObject ();
+		
+
+	}
+
+
+}

@@ -1,0 +1,47 @@
+public class GPTCloneBench  {
+
+public static void main (String args [])  {
+	
+    JSch jsch = new JSch ();
+		
+    Session session = null;
+		
+    try  {
+		
+        session = jsch.getSession ("username", "localhost", 22);
+			
+        session.setConfig ("StrictHostKeyChecking", "no");
+			
+        session.setPassword ("password");
+			
+        session.connect ();
+			
+        Channel channel = session.openChannel ("sftp");
+			
+        channel.connect ();
+			
+        ChannelSftp sftpChannel = (ChannelSftp) channel;
+			
+        sftpChannel.get ("remotefile.txt", "localfile3.txt");
+			
+        sftpChannel.exit ();
+			
+        session.disconnect ();
+			
+    
+		} catch (JSchException e)  {
+		
+        e.printStackTrace ();
+			
+    
+		} catch (SftpException e)  {
+		
+        e.printStackTrace ();
+			
+    
+		}
+
+	}
+
+
+}

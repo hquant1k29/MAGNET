@@ -1,0 +1,46 @@
+public class GPTCloneBench  {
+
+public static void main (String args [])  {
+	
+    int n, max = Integer.MIN_VALUE, min = Integer.MAX_VALUE;
+		
+    System.out.println ("Enter the number of elements: ");
+		
+    Scanner sc = new Scanner (System.in);
+		
+    int [] arr = new int [sc.nextInt ()];
+		
+    System.out.println ("Enter the elements: ");
+		
+    for (int i = 0;
+		
+    i < arr.length;
+		 i ++)  {
+		
+        int next = sc.nextInt ();
+			
+        arr [i] = next;
+			
+    
+		}
+    int k = arr.length - 1;
+		
+    while (k >= 0)  {
+		
+        if (arr [k] > max) max = arr [k];
+			
+        else if (arr [k] < min) min = arr [k];
+			
+        k--;
+			
+    
+		}
+    System.out.println ("Highest Value in array: " + max);
+		
+    System.out.println ("Smallest Value in array: " + min);
+		
+
+	}
+
+
+}

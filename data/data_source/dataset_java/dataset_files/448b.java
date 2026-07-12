@@ -1,0 +1,23 @@
+public class GPTCloneBench  {
+
+private void transform_3 (HSSFWorkbook workbookOld, XSSFWorkbook workbookNew, HSSFRow rowOld, XSSFRow rowNew)  {
+	
+    XSSFCell cellNew;
+		
+    rowNew.setHeight(rowOld.getHeight());
+		
+    for (Cell cell : rowOld)  {
+		
+        cellNew = rowNew.createCell(cell.getColumnIndex(), cell.getCellType());
+			
+        if (cellNew != null) this.transform(workbookOld, workbookNew, (HSSFCell) cell, cellNew);
+			
+    
+		}
+    this.lastRow = Math.max(this.lastRow, rowOld.getLastCellNum());
+		
+
+	}
+
+
+}

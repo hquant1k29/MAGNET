@@ -1,0 +1,44 @@
+public class GPTCloneBench  {
+
+public void run ()  {
+	
+    try  {
+		
+        synchronized (lock)  {
+			
+            int i = 0;
+				
+            while(i < 5)  {
+				
+                if(id == token % N)  {
+					
+                    System.out.println (id + " " + i++);
+						
+                    token ++;
+						
+                    lock.notifyAll ();
+						
+                
+					}
+                else {
+					
+                    lock.wait ();
+						
+                
+					}
+            
+				}
+        
+			}
+    
+		} catch (InterruptedException e)  {
+		
+        e.printStackTrace ();
+			
+    
+		}
+
+	}
+
+
+}

@@ -1,0 +1,39 @@
+public class GPTCloneBench  {
+
+private static int pow (int x, int n)  {
+	
+    if (n == 0) return 1;
+		 
+    if (n == 1) return x;
+		 
+    if (n < 0)  {
+		 
+        if (n == -1 && x == 2) return 1;
+			 
+        else return 0;
+			 
+    
+		} 
+    long num;
+		 
+    if ((n & 1) == 0)  {
+		 
+        num = pow (x * x, n/2);
+			 
+    
+		} 
+    else  {
+		 
+        num = x * pow (x * x, n/2);
+			 
+    
+		} 
+    if (num > Integer.MAX_VALUE) return Integer.MAX_VALUE;
+		 
+    return (int) num;
+		 
+
+	}
+
+
+}

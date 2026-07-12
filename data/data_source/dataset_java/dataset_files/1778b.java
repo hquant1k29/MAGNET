@@ -1,0 +1,41 @@
+public class GPTCloneBench  {
+
+ private void transfigure()  {
+	
+    String call = "Transfigure ";
+		
+    System.out.println(call + "Workbook");
+		
+    XSSFSheet sheetNew;
+		
+    HSSFSheet sheetOld;
+		
+    this.workbookNew.setForceFormulaRecalculation(this.workbookOld.isForceFormulaRecalculation());
+		
+    this.workbookNew.setMissingCellPolicy(this.workbookOld.getMissingCellPolicy());
+		
+    for(int i = 0;
+		 i < this.workbookOld.getNumberOfSheets();
+		 i++)  {
+		
+        sheetOld = this.workbookOld.getSheetAt(i);
+			
+        sheetNew = this.workbookNew.getSheet(sheetOld.getSheetName());
+			
+        System.out.println(call + "Sheet crafted: " + sheetOld.getSheetName());
+			
+        sheetNew = this.workbookNew.createSheet(sheetOld.getSheetName());
+			
+        this.transform(sheetOld, sheetNew);
+			
+    
+		}
+    System.out.println(call + "Quantity of styles used: " + this.styleMap.size());
+		
+    System.out.println(call + "Job done");
+		
+
+	}
+
+
+}

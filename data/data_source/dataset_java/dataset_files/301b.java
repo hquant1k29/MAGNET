@@ -1,0 +1,29 @@
+public class GPTCloneBench  {
+
+public void run ()  {
+	
+    JLabel l = new JLabel (new ImageIcon (bi));
+		
+    Border twoPartBorder = new CompoundBorder (new EmptyBorder (10, 10, 10, 10), new EtchedBorder ());
+		
+    Border threePartBorder = new CompoundBorder (twoPartBorder, new EmptyBorder (10, 10, 10, 10));
+		
+    l.setBorder (threePartBorder);
+		
+    JFrame f = new JFrame ("Two Part Border");
+		
+    f.setDefaultCloseOperation (JFrame.DISPOSE_ON_CLOSE);
+		
+    f.setContentPane (l);
+		
+    f.pack ();
+		
+    f.setLocationByPlatform (true);
+		
+    f.setVisible (true);
+		
+
+	}
+
+
+}

@@ -1,0 +1,36 @@
+public class GPTCloneBench  {
+
+ public static int [] genRandoms (int total, int numberOfRandoms, int minimumValue)  {
+	
+    int [] ret = new int [numberOfRandoms];
+		
+    Random rnd = new Random ();
+		
+    int totalLeft = total;
+		
+    for (int i = 0;
+		
+    i < numberOfRandoms;
+		 i ++)  {
+		
+        final int rollsLeft = numberOfRandoms - i;
+			
+        int thisMax = totalLeft - (rollsLeft - 1) * minimumValue;
+			
+        double rndVal = rnd.nextGaussian() * (thisMax - minimumValue) + minimumValue;
+			
+        ret[i] = (int) Math.round(rndVal);
+			
+        totalLeft -= ret[i];
+			
+    
+		}
+    Collections.shuffle (Arrays.asList (ret), rnd);
+		
+    return ret;
+		
+
+	}
+
+
+}

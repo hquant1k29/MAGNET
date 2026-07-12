@@ -1,0 +1,43 @@
+public class GPTCloneBench  {
+
+  public int solution (int [] A)  {
+	
+    int[] numbers = new int[A.length + 1];
+		
+    int counter = 0;
+		
+    for (int i = 0;
+		
+    i < A.length;
+		 ++ i)  {
+		
+        int value = A [i];
+			
+        if (value >= numbers.length)  {
+			
+            return NOT_PERMUTATION;
+				
+        
+			}
+        if (numbers[value] == 0)  {
+			
+            numbers[value]++;
+				
+            ++ counter;
+				
+        
+			} else  {
+			
+            return NOT_PERMUTATION;
+				
+        
+			}
+    
+		}
+    return counter == A.length ? PERMUTATION : NOT_PERMUTATION;
+		
+
+	}
+
+
+}

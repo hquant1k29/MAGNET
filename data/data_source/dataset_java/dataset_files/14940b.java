@@ -1,0 +1,25 @@
+public class GPTCloneBench  {
+
+ public static String shuffle(String text) {
+	
+    int len = text.length();
+		
+    char[] characters = new char[len];
+		
+    for(int i=0;
+		 i<len;
+		 i++) {
+		
+        int r = (int)(Math.random()*len);
+			
+        characters[r] = text.charAt(i);
+			
+    
+		}
+    return new String(characters);
+		
+
+	}
+
+
+}

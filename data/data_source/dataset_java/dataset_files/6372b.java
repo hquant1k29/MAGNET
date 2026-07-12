@@ -1,0 +1,48 @@
+public class GPTCloneBench  {
+
+  public int [] zeroFront (int [] nums)  {
+	
+    if (nums == null)  {
+		
+        return null;
+			
+    
+		}
+    int [] result = new int [nums.length];
+		
+    int begin = 0;
+		
+    int end = nums.length - 1;
+		
+    int i = 0;
+		
+    while (begin <= end)  {
+		
+        if (nums[i] == 0)  {
+			
+            result[begin] = 0;
+				
+            begin++;
+				
+            i++;
+				
+        
+			} else  {
+			
+            result[end] = nums[i];
+				
+            end--;
+				
+            i++;
+				
+        
+			}
+    
+		}
+    return result;
+		
+
+	}
+
+
+}

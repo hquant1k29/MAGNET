@@ -1,0 +1,51 @@
+public class GPTCloneBench  {
+
+ public String getName (String value)  {
+	
+    StringBuilder buffer = new StringBuilder();
+		
+    int number;
+		
+    if (value != null && value.length() > 0)  {
+		
+        int start = value.length() <= 4 ? 0 : value.length() - 4;
+			
+        number = Integer.valueOf(value.substring(start), 10);
+			
+    
+		}
+    else  {
+		
+        number = 0;
+			
+    
+		}
+    int modulo = number % 1000;
+		
+    if (modulo >= 100)  {
+		
+        buffer.append (unitProcessor.getName (number / 100));
+			
+        buffer.append (SEPARATOR);
+			
+        buffer.append (SCALE.getName (EXPONENT));
+			
+    
+		}
+    String tensName = tensProcessor.getName (number % 100);
+		
+    if (!tensName.isEmpty() && number >= 100)  {
+		
+        buffer.append (SEPARATOR);
+			
+    
+		}
+    buffer.append (tensName);
+		
+    return buffer.toString ();
+		
+
+	}
+
+
+}

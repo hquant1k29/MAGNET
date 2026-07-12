@@ -1,0 +1,73 @@
+public class GPTCloneBench  {
+
+ public static void main (String [] args)  {
+	
+    int stars = 0;
+		
+    int spaces = 7;
+		
+    while (stars < 8)  {
+		
+        while (spaces > 0)  {
+			
+            System.out.print ("*");
+				
+            spaces --;
+				
+        
+			}
+        int lineLineStars = stars;
+			
+        while (lineLineStars > 0)  {
+			
+            System.out.print (" ");
+				
+            lineLineStars --;
+				
+        
+			}
+        stars += 2;
+			
+        spaces = stars;
+			
+        System.out.print ("\n");
+			
+    
+		}
+    stars = 7;
+		
+    spaces = 0;
+		
+    while (stars > 0)  {
+		
+        while (spaces < 7)  {
+			
+            System.out.print ("*");
+				
+            spaces ++;
+				
+        
+			}
+        int lineLineStars = stars;
+			
+        while (lineLineStars > 0)  {
+			
+            System.out.print (" ");
+				
+            lineLineStars --;
+				
+        
+			}
+        stars -= 2;
+			
+        spaces = 8 - stars;
+			
+        System.out.print ("\n");
+			
+    
+		}
+
+	}
+
+
+}

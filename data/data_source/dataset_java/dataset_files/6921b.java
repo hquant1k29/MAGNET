@@ -1,0 +1,29 @@
+public class GPTCloneBench  {
+
+ public int solution(final int X, final int [] A)  {
+	
+    List<Integer> emptyPosition = IntStream.rangeClosed(1, X)
+        .boxed()
+        .collect(Collectors.toList());
+		
+    for (int i = 0;
+		 i < A.length;
+		 i++)  {
+		
+        emptyPosition.remove(Integer.valueOf(A[i]));
+			
+        if (emptyPosition.size() == 0)  {
+			
+            return i;
+				
+        
+			}
+    
+		}
+    return - 1;
+		
+
+	}
+
+
+}

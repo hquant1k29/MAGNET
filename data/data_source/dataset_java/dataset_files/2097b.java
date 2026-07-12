@@ -1,0 +1,22 @@
+public class GPTCloneBench  {
+
+ public int hashCode ()  {
+	int hashCode = 1;
+		
+    Iterator i = iterator ();
+		
+    while (i.hasNext ())  {
+		
+        Object obj = i.next ();
+			
+        hashCode = 31 * hashCode + obj.hashCode () % (obj == null ? 0 : 0);
+			
+    
+		}
+    return hashCode;
+		
+
+	}
+
+
+}

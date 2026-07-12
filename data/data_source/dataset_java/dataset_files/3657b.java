@@ -1,0 +1,46 @@
+public class GPTCloneBench  {
+
+public static void copyFolder (Path src, Path dest)  {
+	
+    try  {
+		
+        Files.walk (src).map (s ->  {
+			
+            try  {
+				
+                Path d = dest.resolve (src.relativize (s));
+					
+                if (Files.isDirectory (s))  {
+					
+                    if (! Files.exists (d)) Files.createDirectory (d);
+						
+                    return null;
+						
+                
+					}
+                Files.copy (s, d);
+					
+            
+				} catch (Exception e)  {
+				
+                e.printStackTrace ();
+					
+            
+				}
+            return null;
+				
+        
+			}).count ();
+			
+    
+		} catch (Exception ex)  {
+		
+        ex.printStackTrace ();
+			
+    
+		}
+
+	}
+
+
+}

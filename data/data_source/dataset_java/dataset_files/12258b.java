@@ -1,0 +1,22 @@
+public class GPTCloneBench  {
+
+ public boolean equals(Object obj) 
+ {
+	
+    if (obj instanceof Connection) 
+     {
+		
+        Connection other = (Connection) obj;
+			
+        return dstAddr.equals(other.dstAddr) && dstPort == other.dstPort && 
+        protocol.equals(other.protocol)  && srcAddr.equals(other.srcAddr) && srcPort == other.srcPort;
+			
+    
+		}
+    return false;
+		
+
+	}
+
+
+}

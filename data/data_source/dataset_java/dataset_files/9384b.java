@@ -1,0 +1,63 @@
+public class GPTCloneBench  {
+
+ public static void main (String [] args)  {
+	
+   ArrayList<String> colors = new ArrayList<String>();
+		
+    int number_idx = 0;
+		
+    Vector<Integer> number = new Vector<Integer>();
+		
+    for (int i = 0;
+		
+    i < args.length;
+		 i ++)  {
+		
+        if (args [i] == null)  {
+			
+            continue;
+				
+        
+			}
+        try  {
+			
+            number.add(Integer.parseInt (args [i]));
+				
+            number_idx ++;
+				
+        
+			} catch (NumberFormatException e)  {
+			
+            colors.add(args [i]);
+				
+        
+			}
+    
+		}
+    System.out.println ("-----Number-----");
+		
+    for (int i = 0;
+		
+    i < number_idx;
+		 i ++)  {
+		
+        System.out.println (number.get(i));
+			
+    
+		}
+    System.out.println ("-----Colors-----");
+		
+    for (int i = 0;
+		
+    i < colors.size();
+		 i ++)  {
+		
+        System.out.println (colors.get(i));
+			
+    
+		}
+
+	}
+
+
+}

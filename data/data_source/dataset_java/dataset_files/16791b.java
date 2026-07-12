@@ -1,0 +1,40 @@
+public class GPTCloneBench  {
+
+public static void main(String[] args)  {
+	
+    int[] array =  {
+		33, 55, 13, 46, 87, 42, 10, 34, 43, 56
+		};
+    int largest[] = new int[10];
+		
+    for(int i=0;
+		 i<array.length;
+		 i++) {
+		
+        for(int j=i+1;
+			 j<array.length;
+			 j++) {
+			
+            if(array[i] > array[j]) {
+				
+                int temp = array[i];
+					
+                array[i] = array[j];
+					
+                array[j] = temp;
+					
+            
+				}
+        
+			}
+        largest[i] = array[i];
+			
+    
+		}
+    System.out.println("Largest 5 is: " + Arrays.toString(Arrays.copyOf(largest, 5)));
+		
+
+	}
+
+
+}

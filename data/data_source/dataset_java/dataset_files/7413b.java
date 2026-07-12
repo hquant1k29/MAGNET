@@ -1,0 +1,49 @@
+public class GPTCloneBench  {
+
+ public String getLongestSubstring (String s)  {
+	
+    if (s.length () == 0) return null;
+		
+    int currentLength = 1;
+		
+    char currentChar = s.charAt(0);
+		
+    String longestString = "" + currentChar;
+		
+    int longestLength = 1;
+		
+    for (int i = 1;
+		 i < s.length();
+		 i++)  {
+		
+        if (s.charAt(i) == currentChar)  {
+			
+            currentLength ++;
+				
+            if (currentLength > longestLength)  {
+				
+                longestLength = currentLength;
+					
+                longestString = s.substring (i - longestLength + 1, i + 1);
+					
+            
+				}
+        
+			}
+        else  {
+			
+            currentChar = s.charAt(i);
+				
+            currentLength = 1;
+				
+        
+			} 
+    
+		}
+    return longestString;
+		
+
+	}
+
+
+}

@@ -1,0 +1,47 @@
+public class GPTCloneBench  {
+
+ public CharSequence filter (CharSequence source, int start, int end, Spanned dest, int dstart, int dend)  {
+	String lsStart = null, lsInsert = null, lsEnd = null, lsText = null;
+		
+    Log.d("debug", moPattern.toString());
+		
+    Log.d("debug", "source: " + source + ", start: " + start + ", end:" + end + ", dest: " + dest + ", dstart: " + dstart + ", dend: " + dend);
+		
+    if (dest.length() > 0)  {
+		
+        lsStart = dest.substring(0, dstart);
+			
+        Log.d("debug", "lsStart : " + lsStart);
+			
+        if (source != "")  {
+			
+            lsInsert = source.substring(start, end);
+				
+            Log.d("debug", "lsInsert: " + lsInsert);
+				
+        
+			}
+        lsEnd = dest.substring(dend, dest.length());
+			
+        Log.d("debug", "lsEnd   : " + lsEnd);
+			
+        lsText = lsStart + lsInsert + lsEnd;
+			
+        Log.d("debug", "lsText  : " + lsText);
+			
+    
+		}
+    Matcher loMatcher = moPattern.matcher(lsText);
+		
+    Log.d("debug", "loMatcher.matches(): " + loMatcher.matches() + ", lsText: " + lsText);
+		
+    if (! loMatcher.matches())
+        return "";
+		
+    return null;
+		
+
+	}
+
+
+}

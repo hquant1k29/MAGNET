@@ -1,0 +1,25 @@
+public class GPTCloneBench  {
+
+public void start (Stage stage) throws Exception  {
+	
+    FXMLLoader fxmlLoader = new FXMLLoader(getClass ().getResource ("Main.fxml"));
+		
+    fxmlLoader.setBuilderFactory (new JavaFXBuilderFactory ());
+		
+    Parent root = (Parent) fxmlLoader.load ();
+		
+    Scene scene = new Scene (root);
+		
+    stage.setScene (scene);
+		
+    MainController mainController = fxmlLoader.getController ();
+		
+    mainController.setStage (stage);
+		
+    mainController.showStage ();
+		
+
+	}
+
+
+}

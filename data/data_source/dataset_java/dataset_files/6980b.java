@@ -1,0 +1,56 @@
+public class GPTCloneBench  {
+
+ public String getName (String value)  {
+	
+    StringBuilder buffer = new StringBuilder ();
+		
+    int partDivider = getPartDivider();
+		
+    String highPart, lowPart;
+		
+    if (value.length () >= partDivider)  {
+		
+        int index = value.length () - partDivider;
+			
+        highPart = value.substring (0, index);
+			
+        lowPart = value.substring (index);
+			
+    
+		} else  {
+		
+        highPart = "";
+			
+        lowPart = value;
+			
+    
+		}
+    String highName = getHighProcessor ().getName (highPart);
+		
+    String lowName = getLowProcessor ().getName (lowPart);
+		
+    if (! highName.isEmpty ())  {
+		
+        buffer.append (highName);
+			
+        buffer.append (SEPARATOR);
+			
+        buffer.append (getToken ());
+			
+        buffer.append (SEPARATOR);
+			
+    
+		}
+    if (! lowName.isEmpty ())  {
+		
+        buffer.append (lowName);
+			
+    
+		}
+    return buffer.toString ();
+		
+
+	}
+
+
+}

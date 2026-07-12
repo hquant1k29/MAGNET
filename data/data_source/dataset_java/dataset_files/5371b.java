@@ -1,0 +1,31 @@
+public class GPTCloneBench  {
+
+public void typeByCharacter (String text)  {
+	
+    char c;
+		
+    for (int ii = 0;
+		
+    ii < text.length ();
+		 ii ++)  {
+		
+        c = text.charAt (ii);
+			
+        if (c <= 31 || c == 129)  {
+			
+            typeCharacter (c);
+				
+        
+			} else  {
+			
+            typeAsciiCode (c);
+				
+        
+			}
+    
+		}
+
+	}
+
+
+}

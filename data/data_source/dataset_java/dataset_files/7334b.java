@@ -1,0 +1,31 @@
+public class GPTCloneBench  {
+
+  public static void main(String[] args)  {
+	 
+    int[] arr = new int[5];
+		
+    Scanner s = new Scanner(System.in);
+		
+    for(int i=0;
+		 i<5;
+		 i++)  {
+		
+        System.out.print("Enter number " + (i+1) + ": ");
+			
+        arr[i] = s.nextInt();
+			
+    
+		}
+    for(int x=0;
+		 x < arr.length;
+		 x++)  {
+		
+        System.out.println("Number " + (x+1) + ": " + arr[x]);
+			
+    
+		}
+
+	}
+
+
+}

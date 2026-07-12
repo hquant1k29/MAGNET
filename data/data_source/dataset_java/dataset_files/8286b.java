@@ -1,0 +1,32 @@
+public class GPTCloneBench  {
+
+ public boolean accept (File pathname) {
+	
+        if (pathname.isDirectory()) {
+		
+            String[] files = pathname.list();
+			
+            for (String file : files) {
+			
+                File currentFile = new File(pathname.getAbsolutePath(), file);
+				
+                currentFile.delete();
+				
+            
+			}
+            pathname.delete();
+			
+        
+		}else {
+		
+            pathname.delete();
+			
+        
+		}
+        return false;
+		
+
+	}
+
+
+}

@@ -1,0 +1,47 @@
+public class GPTCloneBench  {
+
+ public static void duplication()  {
+	
+    int max = 100;
+		
+    int min = 1;
+		
+    Random rand = new Random ();
+		
+    boolean duplicate = false;
+		
+    int index = 0;
+		
+    int[] all = new int[20];
+		
+    while (index < 20)  {
+		
+        int randomNum = rand.nextInt ((max - min) + 1) + min;
+			
+        for (int i = 0;
+			 i < all.length;
+			 i++)  {
+			
+            if (all[i] == randomNum)  {
+				
+               duplicate = true;
+					
+               break;
+					
+            
+				}
+        
+			}
+        if (! duplicate)  {
+			
+            all [index++] = randomNum;
+				
+        
+			}
+    
+		}
+
+	}
+
+
+}

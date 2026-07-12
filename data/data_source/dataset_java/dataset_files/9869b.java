@@ -1,0 +1,31 @@
+public class GPTCloneBench  {
+
+private static String join (String delimiter, String[] parts)  {
+	
+    StringBuilder builder = new StringBuilder ();
+		
+    for (int i = 0;
+		 i < parts.length;
+		 i++)  {
+		
+        if (! isEmpty (parts[i]))  {
+			
+            if (builder.length () > 0)  {
+				
+                builder.append (delimiter);
+					
+            
+				}
+            builder.append (parts[i]);
+				
+        
+			}
+    
+		}
+    return builder.toString ();
+		
+
+	}
+
+
+}

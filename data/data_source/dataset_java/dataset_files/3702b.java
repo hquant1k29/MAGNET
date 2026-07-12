@@ -1,0 +1,22 @@
+public class GPTCloneBench  {
+
+ public void actionPerformed (ActionEvent e)  {
+	long start = System.currentTimeMillis();
+		
+   frame.getContentPane().remove(panel);
+		
+   long end = System.currentTimeMillis();
+		
+   JPanel newPanel = new JPanel();
+		
+   newPanel.setBackground(Color.BLUE);
+		
+   frame.add(newPanel);
+		
+   frame.validate();
+		
+
+	}
+
+
+}

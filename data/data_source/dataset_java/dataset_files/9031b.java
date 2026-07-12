@@ -1,0 +1,55 @@
+public class GPTCloneBench  {
+
+ public static boolean checkZero (Object toCheck)  {
+	
+    Class < ? > [] numerics =  {
+		int.class, double.class, float.class, long.class, short.class, byte.class, Integer.class, Double.class, Float.class, Long.class, Short.class, Byte.class
+		};
+    try  {
+		
+        Class < ? > clazz = toCheck.getClass ();
+			
+        Field [] fields = clazz.getDeclaredFields ();
+			
+        for (Field field : fields)  {
+			
+            boolean isNumeric = false;
+				
+            for (Class < ? > numeric : numerics)  {
+				
+                if (field.getType().equals(numeric))  {
+					
+                    isNumeric = true;
+						
+                
+					}
+            
+				}
+            if (isNumeric)  {
+				
+                Object value = field.get (toCheck);
+					
+                if (value != null && value instanceof Short && value.equals((short)0))  {
+					
+                    return true;
+						
+                
+					}
+            
+				}
+        
+			}
+    
+		} catch (Exception e)  {
+		
+        e.printStackTrace ();
+			
+    
+		}
+    return false;
+		
+
+	}
+
+
+}

@@ -1,0 +1,63 @@
+public class GPTCloneBench  {
+
+private static String decrypt(final String s)  {
+	
+    final List<Integer>crypt = new ArrayList<>();
+		
+    final String[] groups = s.split("#");
+		
+    for (int i = 0;
+		 i < groups.length;
+		 i++)  {
+		
+        final String group = groups[i];
+			
+        int j = group.length();
+			
+        if ((i == (groups.length - 1)) && !s.endsWith("#"))  {
+			
+            j = group.length() - 2;
+				
+        
+			}
+        for (int k = 0;
+			 k < j;
+			 k++)  {
+			
+            crypt.add(Integer.valueOf(group.substring(k, k + 1)));
+				
+        
+			}
+        if (j < group.length())  {
+			
+            int k = j;
+				
+            while (k < group.length())  {
+				
+                k += 1;
+					
+                crypt.add(Integer.valueOf(group.substring(k, group.length())));
+					
+            
+				}
+        
+			}
+    
+		}
+    final StringBuilder n = new StringBuilder(crypt.size());
+		
+    for (final Integer c : crypt)  {
+		
+        final char d = (char) (('a' + c) - 1);
+			
+        n.append(d);
+			
+    
+		}
+    return n.toString();
+		
+
+	}
+
+
+}

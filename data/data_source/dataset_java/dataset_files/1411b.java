@@ -1,0 +1,30 @@
+public class GPTCloneBench  {
+
+public static void main(String [] args)  {
+	
+    int [] [] matrix = new int [] []  {
+		 {
+			1, 2, 2
+			},  {
+			2, 2, 3
+			},  {
+			0, 1, 2
+			}
+		};
+    int result = 1;
+		
+    for (int y = 0;
+		 y < matrix[0].length;
+		 y++)  {
+		
+        result = result * matrix [y] [y];
+			
+    
+		}
+    System.out.println("Result: " + result);
+		
+
+	}
+
+
+}

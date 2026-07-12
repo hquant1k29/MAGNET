@@ -1,0 +1,24 @@
+public class GPTCloneBench  {
+
+ public static void removeDuplicates (char [] str)  {
+	
+    int map = 0;
+		
+    for (int i = 0;
+		
+    i < str.length;
+		 i++)  {
+		
+        if ((map & (1 << (str[i]-'a'))) ==0)
+            map |= 1 << (str[i]-'a');
+			
+        else 
+            str[i] = '\0';
+			
+    
+		}
+
+	}
+
+
+}

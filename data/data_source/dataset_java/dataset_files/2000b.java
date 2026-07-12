@@ -1,0 +1,51 @@
+public class GPTCloneBench  {
+
+ public static void main (String [] args)  {
+	
+    double rate = 0;
+		
+    CurrencyConverter d = new CurrencyConverter ();
+		
+    d.print ();
+		
+    System.out.print ("State the input currency: ");
+		
+    Scanner sc = new Scanner (System.in);
+		
+    int choice = sc.nextInt ();
+		
+    if (choice < 1 || choice > 12)  {
+		
+        System.out.println ("Error. Unrecognized currency.");
+			
+        sc.close ();
+			
+        return;
+			
+    
+		}
+    System.out.print ("Specify the output currency: ");
+		
+    int output = sc.nextInt ();
+		
+    Currency first = Currency.values () [choice - 1];
+		
+    Currency second = Currency.values () [output - 1];
+		
+    System.out.printf ("Enter the amount desired in " + first.getFullName () + ": ");
+		
+    double input = sc.nextDouble ();
+		
+    if (choice == output) System.out.println ("No conversion needed, same currencies have been selected.");
+		
+    rate = (input * first.getRate ()) / second.getRate ();
+		
+    System.out.print ("The conversion of " + first.toString () + " to " + second.toString () + " = " + rate);
+		
+    sc.close ();
+		
+
+	}
+
+
+}

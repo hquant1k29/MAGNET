@@ -1,0 +1,24 @@
+public class GPTCloneBench  {
+
+public static String interleave(String you, String me) {
+	
+     int i = 0, j = 0;
+		
+     String interleaved= "";
+		
+     while (i<you.length() && j<me.length())
+        interleaved+= you.charAt(i++)+""+ me.charAt(j++);
+		
+     while (i<you.length())
+        interleaved+= you.charAt(i++);
+		
+     while (j<me.length())
+        interleaved += me.charAt(j++);
+		
+     return interleaved;
+		
+
+	}
+
+
+}

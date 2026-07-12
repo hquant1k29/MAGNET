@@ -1,0 +1,30 @@
+public class GPTCloneBench  {
+
+  public static Date addBusinessDays (Date date, int days)  {
+	
+    DateTime result = new DateTime (date);
+		
+    int day = 0;
+		
+    while (day < days)  {
+		
+        while (result.getDayOfWeek () == DateTimeConstants.SATURDAY || 
+               result.getDayOfWeek () == DateTimeConstants.SUNDAY)  {
+			
+            result = result.plusDays (1);
+				
+        
+			}
+        day ++;
+			
+        result = result.plusDays (1);
+			
+    
+		}
+    return result.toDate ();
+		
+
+	}
+
+
+}

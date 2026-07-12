@@ -1,0 +1,38 @@
+public class GPTCloneBench  {
+
+ public static void main (String [] args)  {
+	Scanner input = new Scanner(System.in);
+		
+String name;
+		
+int age;
+		
+char bloodGroup;
+		
+float height;
+		System.out.println("Enter Your Name");
+		
+name = input.nextLine();
+		System.out.println("Enter Your Age");
+		
+age = input.nextInt();
+		System.out.println("Enter Your BloodGroup : A/B/O only");
+		
+bloodGroup = input.next().charAt(0);
+		System.out.println("Enter Your Height in Metres");
+		
+height = input.nextFloat();
+		input.close();
+		System.out.println("Name: "+name);
+		
+System.out.println("Age: "+age);
+		
+System.out.println("BloodGroup: "+bloodGroup);
+		
+System.out.println("Height: "+height+" m");
+		
+
+	}
+
+
+}

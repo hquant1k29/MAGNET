@@ -1,0 +1,17 @@
+public class GPTCloneBench  {
+
+public static int evenDigits(int n)  {
+	
+    if (n % 2 != 0)  {
+		
+        return evenDigits(n / 10);
+			
+    
+		}
+    return (n < 10) ? n : n % 10 + evenDigits(n / 10) * 10;
+		
+
+	}
+
+
+}

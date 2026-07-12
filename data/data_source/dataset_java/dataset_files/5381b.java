@@ -1,0 +1,29 @@
+public class GPTCloneBench  {
+
+ public static void main (String [] args)  {
+	
+    System.out.println ("Main Method Started");
+		
+    Scanner in = new Scanner(System.in);
+		
+    System.out.println ("Enter the size of the array:");
+		
+    int size = in.nextInt ();
+		
+    System.out.println ("Enter the maximum number of the array:");
+		
+    int max = in.nextInt ();
+		
+    int [] arr = initializeArr (max, size);
+		
+    print (arr);
+		
+    findMinMax (arr);
+		
+    System.out.println ("Main Method Ended");
+		
+
+	}
+
+
+}

@@ -1,0 +1,45 @@
+public class GPTCloneBench  {
+
+public static Boolean isAnagram (String word, String anagram_word)  {
+	
+    if (word.length () != anagram_word.length ())  {
+		
+        return false;
+			
+    
+		}
+    char [] words_char = word.toCharArray ();
+		
+    char [] anagram_word_char = anagram_word.toCharArray ();
+		
+    int words_char_sum = 0;
+		
+    int anagram_word_sum = 0;
+		
+    Map < Character, Integer > wordPrimeMap = wordPrimeMap ();
+		
+    for (int i = 0;
+		
+    i < words_char.length;
+		 i ++)  {
+		
+        words_char_sum += wordPrimeMap.get (words_char [i]);
+			
+    
+		}
+    for (int i = 0;
+		
+    i < anagram_word_char.length;
+		 i ++)  {
+		
+        anagram_word_sum += wordPrimeMap.get (anagram_word_char [i]);
+			
+    
+		}
+    return anagram_word_sum == words_char_sum;
+		
+
+	}
+
+
+}

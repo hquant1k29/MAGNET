@@ -1,0 +1,81 @@
+public class GPTCloneBench  {
+
+public static void main (String args [])  {
+	
+    int i;
+		
+    int largestSize = 4;
+		
+    int array [] =  {
+		33, 55, 13, 46, 87, 42, 10, 34
+		};
+    int large [] = Arrays.copyOf (array, largestSize);
+		
+    int largest = large [0];
+		
+    int largestIndex = 0;
+		
+    for (int j = 1;
+		
+    j < large.length;
+		 ++ j)  {
+		
+        if (largest > large [j])  {
+			
+            largest = large [j];
+				
+            largestIndex = j;
+				
+        
+			}
+    
+		}
+    for (i = large.length;
+		 i < array.length;
+		 i ++)  {
+		
+        if (largest < array [i])  {
+			
+            large [largestIndex] = array [i];
+				
+            largest = large [0];
+				
+            largestIndex = 0;
+				
+            for (int j = 1;
+				
+            j < large.length;
+				 ++ j)  {
+				
+                if (largest > large [j])  {
+					
+                    largest = large [j];
+						
+                    largestIndex = j;
+						
+                
+					}
+            
+				}
+        
+			}
+    
+		}
+    for (int j = 0;
+		
+    j < large.length;
+		 j ++)  {
+		
+        System.out.println ("2nd largest 5 : " + large [j]);
+			
+    
+		}
+    System.out.println ();
+		
+    System.out.println ("2nd largest is: " + getSecondHighest (large));
+		
+
+	}
+
+
+}

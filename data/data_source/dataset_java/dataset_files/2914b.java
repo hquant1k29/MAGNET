@@ -1,0 +1,37 @@
+public class GPTCloneBench  {
+
+ public static void main (String [] args)  {
+	 
+    List < Animal > list1 = new ArrayDeque<>(Arrays.asList(Cat, Mouse, Dog));
+		
+    List < Animal > list2 = new ArrayDeque<>(Arrays.asList(Dog, Mouse, Cat));
+		
+    List < Animal > list3 = new ArrayDeque<>(Arrays.asList(Dog, Horse, Cat));
+		
+    List < Animal > list4 = new ArrayDeque<>(Arrays.asList(Dog, Tiger, Lion));
+		
+    List< List < Animal > > list = new ArrayDeque<>(Arrays.asList(list1, list2, list3, list4));
+		
+    Set < List < Animal > > sorted = new LinkedHashSet < > ();
+		
+    for (List < Animal > animals : list)  {
+		
+        List< Animal > arList = new LinkedList<>(animals);
+			
+        Collections.sort (arList);
+			
+        sorted.add (new ArrayDeque<>(arList));
+			
+    
+		}
+    for (List < Animal > animals : sorted)  {
+		
+        System.out.println (animals);
+			
+    
+		}
+
+	}
+
+
+}

@@ -1,0 +1,23 @@
+public class GPTCloneBench  {
+
+public static void main (String [] args) throws Exception  {
+	
+    AuthMethod auth = new AuthMethod(API_KEY, API_SECRET);
+		
+    NexmoClient client = new NexmoClient (auth);
+		
+    TextMessage message = new TextMessage (TO_NUMBER, FROM_NUMBER, "Hello from Nexmo!");
+		
+    SmsSubmissionResult [] responses = client.getSmsClient ().sendMessage (message);
+		
+    for (SmsSubmissionResult response : responses)  {
+		
+        System.out.println (response);
+			
+    
+		}
+
+	}
+
+
+}

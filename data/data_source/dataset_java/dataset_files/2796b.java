@@ -1,0 +1,40 @@
+public class GPTCloneBench  {
+
+public static void main (String [] args)  {
+	
+    Scanner input = new Scanner (System.in);
+		
+    System.out.print ("Please enter the maximum: ");
+		
+    int max = input.nextInt ();
+		
+    System.out.print ("Please enter the minimum: ");
+		
+    int min = input.nextInt ();
+		
+    System.out.print ("Type: ");
+		
+    Scanner lineInput = new Scanner (System.in);
+		
+    String word = lineInput.nextLine ();
+		
+    String [] lengthword = word.split ("\\s+");
+		
+    int countwords = lengthword.length;
+		
+    if (countwords < max && countwords > min)  {
+		
+        System.out.println ("GREAT!!!!!!!! YOU'RE WITHIN THE RAAAANGE!!!!!!!!!!!!!!!!!!!!!!!");
+			
+    
+		} else  {
+		
+        System.out.println ("Oh FUDGE!!!!!! YOU'RE Not in RAAAANGE!!!!!!!!!!!!!!!!!!!!!!!");
+			
+    
+		}
+
+	}
+
+
+}

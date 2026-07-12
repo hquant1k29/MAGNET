@@ -1,0 +1,53 @@
+public class GPTCloneBench  {
+
+ public static void main (String [] args)  {
+	
+JFrame frame = new JFrame ("GridBagLayout Demo");
+		
+    frame.setLayout (new GridBagLayout ());
+		
+    JLabel label = new JLabel ("Demo Label");
+		
+    JTextField textField = new JTextField ("Demo Text");
+		
+    JSlider slider = new JSlider (JSlider.HORIZONTAL, 0, 100, 50);
+		
+    GridBagConstraints cons = new GridBagConstraints ();
+		
+    cons.insets = new Insets (10, 10, 10, 10);
+		
+    frame.add (label, cons);
+		
+    cons.gridx = 1;
+		
+    cons.weightx = 1;
+		
+    cons.weighty = 1;
+		
+    cons.insets = new Insets (10, 0, 10, 10);
+		
+    cons.fill = GridBagConstraints.HORIZONTAL;
+		
+    frame.add (textField, cons);
+		
+    cons.gridx = 2;
+		
+    cons.weightx = 0;
+		
+    cons.weighty = 0;
+		
+    cons.insets = new Insets (10, 0, 10, 10);
+		
+    cons.fill = GridBagConstraints.NONE;
+		
+    frame.add (slider, cons);
+		
+    frame.pack ();
+		
+    frame.setVisible (true);
+		
+
+	}
+
+
+}

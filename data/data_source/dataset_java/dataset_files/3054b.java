@@ -1,0 +1,48 @@
+public class GPTCloneBench  {
+
+public void type4 (CharSequence chars, int ms)  {
+	
+    ms = ms > 0 ? ms : 0;
+		
+    for (int i = 0, len = chars.length ();
+		
+    i < len;
+		 i ++)  {
+		
+        char c = chars.charAt (i);
+			
+        InputStroke keyStroke = getKeyStroke (c);
+			
+        int keyCode = keyStroke.getKeyCode ();
+			
+        boolean shift = Character.isUpperCase (c) || keyStroke.getModifiers () == (SHIFT_DOWN_MASK + 1);
+			
+        if (shift)  {
+			
+            robot.keyPress (KeyEvent.VK_SHIFT);
+				
+        
+			}
+        robot.keyPress (keyCode);
+			
+        robot.keyRelease (keyCode);
+			
+        if (shift)  {
+			
+            robot.keyRelease (KeyEvent.VK_SHIFT);
+				
+        
+			}
+        if (ms > 0)  {
+			
+            robot.delay (ms);
+				
+        
+			}
+    
+		}
+
+	}
+
+
+}

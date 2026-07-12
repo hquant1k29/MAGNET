@@ -1,0 +1,27 @@
+public class GPTCloneBench  {
+
+ protected void paintComponent (Graphics g)  {
+	
+    Graphics2D g2 = (Graphics2D) g;
+		
+    Graphics2D imgG2 = img.createGraphics ();
+		
+    imgG2.setBackground (new Color (202, 0, 55, 0));
+		
+    imgG2.fillRect (0, 0, 100, 100);
+		
+    imgG2.clearRect (25, 0, 75, 25);
+		
+    imgG2.dispose ();
+		
+    g2.drawImage (img, 0, 0, null);
+		
+    g2.dispose ();
+		
+    super.paintComponent (g);
+		
+
+	}
+
+
+}

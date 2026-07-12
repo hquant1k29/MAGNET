@@ -1,0 +1,20 @@
+public class GPTCloneBench  {
+
+public void run ()  {
+	
+    try  {
+		
+        Stream.iterate(0, n -> n < 2, n -> n + 1).forEach(i -> System.out.println("tac"));
+			
+    
+		} catch (Exception e)  {
+		
+        e.getStackTrace();
+			
+    
+		}
+
+	}
+
+
+}

@@ -1,0 +1,35 @@
+public class GPTCloneBench  {
+
+public int solution(final int X, final int[] A)  {
+	
+    Set<Integer> emptySpot = new HashSet<Integer>();
+		
+    for (int i = 1;
+		 i <= X;
+		 i++)  {
+		
+        emptySpot.add(i);
+			
+    
+		}
+    for (int i = 0;
+		 i < A.length;
+		 i++)  {
+		
+        emptySpot.remove(A[i]);
+			
+        if (emptySpot.size() == 0)  {
+			
+            return i;
+				
+        
+			}
+    
+		}
+    return -1;
+		
+
+	}
+
+
+}

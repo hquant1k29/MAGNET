@@ -1,0 +1,28 @@
+public class GPTCloneBench  {
+
+public static void main(String[] args)  {
+	
+    BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+		
+    System.out.println("Enter the string value:");
+		
+    try  {
+		
+        String s = br.readLine();
+			
+        System.out.println("Enter the Integer value:");
+			
+        int i = Integer.parseInt(br.readLine());
+			
+    
+		} catch(IOException | NumberFormatException e)  {
+		
+        System.err.println("Invalid Format!");
+			
+    
+		}
+
+	}
+
+
+}

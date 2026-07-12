@@ -1,0 +1,32 @@
+public class GPTCloneBench  {
+
+public void actionPerformed (ActionEvent e)  {
+	
+    JFileChooser saveChooser = new JFileChooser();
+		
+    int result = saveChooser.showSaveDialog(appFrame);
+		
+    if (result == JFileChooser.APPROVE_OPTION)  {
+		
+        try  {
+			
+            BufferedImage image = canvas.getImage();
+				
+            ImageIO.write(image, "png", saveChooser.getSelectedFile());
+				
+            dirty = false;
+				
+        
+			} catch (IOException ioe)  {
+			
+            showErrorMessage("Error saving file");
+				
+        
+			}
+    
+		}
+
+	}
+
+
+}

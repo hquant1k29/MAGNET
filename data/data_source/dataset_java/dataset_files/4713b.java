@@ -1,0 +1,73 @@
+public class GPTCloneBench  {
+
+  public Object read (JsonElement in)  {
+	
+    if (in.isJsonArray ())  {
+		
+        Stack<Object> list = new Stack<Object>();
+			
+        JsonArray arr = in.getAsJsonArray ();
+			
+        for (JsonElement anArr : arr)  {
+			
+            list.push (read (anArr));
+				
+        
+			}
+        return list;
+			
+    
+		} else if (in.isJsonObject ())  {
+		
+        LinkedHashMap<String, Object> map = new LinkedHashMap<String, Object>();
+			
+        JsonObject obj = in.getAsJsonObject ();
+			
+        Set < Map.Entry < String, JsonElement > > entitySet = obj.entrySet ();
+			
+        for (Map.Entry < String, JsonElement > entry : entitySet)  {
+			
+            map.put (entry.getKey (), read (entry.getValue ()));
+				
+        
+			}
+        return map;
+			
+    
+		} else if (in.isJsonPrimitive ())  {
+		
+        JsonPrimitive prim = in.getAsJsonPrimitive ();
+			
+        if (prim.isBoolean ())  {
+			
+            return prim.getAsBoolean ();
+				
+        
+			} else if (prim.isString ())  {
+			
+            return prim.getAsString ();
+				
+        
+			} else if (prim.isNumber ())  {
+			
+            Number num = prim.getAsNumber ();
+				
+            if (Math.ceil (num.doubleValue ()) == num.longValue ()) return num.intValueExact ();
+				
+            else  {
+				
+                return num.doubleValue ();
+					
+            
+				}
+        
+			}
+    
+		}
+    return null;
+		
+
+	}
+
+
+}

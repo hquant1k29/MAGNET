@@ -1,0 +1,26 @@
+public class GPTCloneBench  {
+
+public int solution(int X, int[] A)  {
+	
+    Set<Integer> leaves = new LinkedHashSet<>();
+		
+    int i = 0;
+		
+    do  {
+		
+        leaves.add(A[i]);
+			
+        if (leaves.contains(X) && leaves.size() == X) return i;
+			
+        i++;
+			
+    
+		} while (i < A.length);
+		
+    return -1;
+		
+
+	}
+
+
+}

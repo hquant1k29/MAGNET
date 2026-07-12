@@ -1,0 +1,51 @@
+public class GPTCloneBench  {
+
+ public static Comparable[] findCommonElements(Comparable[][] collections)  {
+	
+    Comparable[] arr1 = collections[0];
+		
+    Comparable[] arr2 = collections[1];
+		
+    Comparable[] arr3 = collections[2];
+		    if (arr1.length < arr2.length && arr1.length < arr3.length)  {
+		
+        hashArray = arr1;
+			
+        queryArray = ArrayUtils.addAll(arr2, arr3);
+			
+    
+		} else if (arr2.length < arr1.length && arr2.length < arr3.length)  {
+		
+        hashArray = arr2;
+			
+        queryArray = ArrayUtils.addAll(arr1, arr3);
+			
+    
+		} else  {
+		
+        hashArray = arr3;
+			
+        queryArray = ArrayUtils.addAll(arr1, arr2);
+			
+    
+		}    List<Comparable> intersectionList = new ArrayList<>();
+		    for (Comparable hashElement : hashArray)  {
+		
+        for (Comparable queryElement : queryArray)  {
+			
+            if (hashElement.equals(queryElement))  {
+				
+                intersectionList.add(hashElement);
+					
+            
+				}
+        
+			}
+    
+		}    return intersectionList.toArray(new Comparable[0]);
+		
+
+	}
+
+
+}

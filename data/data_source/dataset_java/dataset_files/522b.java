@@ -1,0 +1,27 @@
+public class GPTCloneBench  {
+
+ public void propertyChange(PropertyChangeEvent pce)  {
+	
+    if (MVC_Model.PROGRESS.equals(pce.getPropertyName()))  {
+		
+        view.updateProgressBar((Integer)pce.getNewValue());
+			
+    
+		}
+    if (MVC_Model.PROGRESS1.equals(pce.getPropertyName()))  {
+		
+        view.updateProgressText((String)pce.getNewValue());
+			
+    
+		}
+    if (MVC_Model.PROGRESS2.equals(pce.getPropertyName()))  {
+		
+        view.updateProgressIcon((Icon)pce.getNewValue());
+			
+    
+		}
+
+	}
+
+
+}

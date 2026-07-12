@@ -1,0 +1,50 @@
+public class GPTCloneBench  {
+
+public static void main (String...a)  {
+	
+    System.out.print ("Enter the String : ");
+		
+    Scanner sc = new Scanner (System.in);
+		
+    String st = sc.nextLine ();
+		
+    int [] cntarr = new int [256];
+		
+    for (int i = 0;
+		
+    i < st.length ();
+		 i ++)  {
+		
+        cntarr [st.charAt (i)] = cntarr [st.charAt (i)] + 1;
+			
+    
+		}
+    for (int i = 0;
+		
+    i < 256;
+		 i ++)  {
+		
+        char ch = (char) i;
+			
+        if (cntarr [i] > 0)  {
+			
+            if (cntarr [i] == 1)  {
+				
+                System.out.print (ch);
+					
+            
+				} else  {
+				
+                System.out.print (ch + "" + cntarr [i]);
+					
+            
+				}
+        
+			}
+    
+		}
+
+	}
+
+
+}

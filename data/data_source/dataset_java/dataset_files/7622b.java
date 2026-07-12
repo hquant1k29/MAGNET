@@ -1,0 +1,33 @@
+public class GPTCloneBench  {
+
+public static void main (String [] args) throws IOException  {
+	
+    java.io.Console console = System.console();
+		
+    System.out.println ("Enter some text, or '" + EXIT_COMMAND + "' to quit");
+		
+    while (true)  {
+		
+        System.out.print ("><![CDATA[ ");
+			
+        String input = console.readLine();
+			
+        System.out.println (input);
+			
+        if (EXIT_COMMAND.equalsIgnoreCase(input))  {
+			
+            System.out.println ("Exiting.");
+				
+            System.exit(0);
+				
+        
+			}
+        System.out.println ("...response goes here...");
+			
+    
+		}
+
+	}
+
+
+}

@@ -1,0 +1,26 @@
+public class GPTCloneBench  {
+
+public void run ()  {
+	
+    int i = 0;
+		
+    do  {
+		
+        if (i % 1000 == 0)  {
+			
+            System.out.printf ("get: %d\n", i);
+				
+        
+			}
+        Map < K, String > m2 = new HashMap < > (map);
+			
+        i++;
+			
+    
+		}while(true);
+		
+
+	}
+
+
+}

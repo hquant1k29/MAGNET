@@ -1,0 +1,44 @@
+public class GPTCloneBench  {
+
+ public static void main (String [] arguments)  {
+	
+    int i = 0;
+		
+    Scanner inputChar = new Scanner (System.in);
+		
+    while (true)  {
+		
+        System.out.println ("Type in an integer:");
+			
+        if (!inputChar.hasNextInt ())  {
+			
+            System.out.println ("Not a number");
+				
+            inputChar.next ();
+				
+        
+			} else  {
+			
+            i =  inputChar.nextInt ();
+				
+            if (i % 2 != 1) System.out.println(i + " is even");
+				
+            else if (i != 0) System.out.println(i + " is odd");
+				
+            else  {
+				
+                System.out.println("Zeros are not allowed, bye!");
+					
+                break;
+					
+            
+				} 
+        
+			} 
+    
+		}
+
+	}
+
+
+}

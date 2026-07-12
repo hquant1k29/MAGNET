@@ -1,0 +1,42 @@
+public class GPTCloneBench  {
+
+ public static void main(String [] args)  {
+	
+    Scanner input = new Scanner(System.in);
+		
+    System.out.println("Enter the String: ");
+		
+    String userInput = input.nextLine().trim();
+		
+    int numOfWords = 0;
+		
+    for (String eachword: userInput.split("\\s+"))
+        numOfWords++;
+		
+    char words[][] = new char[numOfWords+1][];
+		
+    words = getWordsFromString(userInput);
+		
+    System.out.println("Total number of words found in the String is " + (numOfWords));
+		
+    for (int x = 0;
+		 x < numOfWords;
+		 x++)  {
+		
+        System.out.println("");
+			
+        for (int y = 0;
+			 y < words[x].length;
+			 y++)  {
+			
+            System.out.print(words[x][y]);
+				
+        
+			}
+    
+		}
+
+	}
+
+
+}

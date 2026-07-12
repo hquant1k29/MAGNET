@@ -1,0 +1,48 @@
+public class GPTCloneBench  {
+
+public static void main (String [] args)  {
+	
+    outerloop:
+    for (int i = 0;
+		 i < 9;
+		 i++)  {
+		
+        for (int j = 0;
+			 j < 9;
+			 j++)  {
+			
+            for (int k = 0;
+				 k < 9;
+				 k++)  {
+				
+                if (condition1)  {
+					
+                    System.out.println ("Breaking from Loop K and J");
+						
+                    break outerloop;
+						
+                
+					}
+                if (condition2)  {
+					
+                    System.out.println ("Breaking from Loop K, J and I");
+						
+                    i = j = k = 10;
+						
+                    break;
+						
+                
+					}
+            
+				}
+        
+			}
+    
+		}
+    System.out.println ("End of I , J , K");
+		
+
+	}
+
+
+}

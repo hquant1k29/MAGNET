@@ -1,0 +1,20 @@
+public class GPTCloneBench  {
+
+private void type(char character)  {
+	
+    handleSpecialCharacter(character);
+		
+    if (Character.isAlphabetic(character))  {
+		
+        if (Character.isLowerCase(character)) typeCharacter(Character.toUpperCase(character));
+			
+        else typeShiftCharacter(character);
+			
+    
+		} else if (Character.isDigit(character)) typeCharacter(character);
+		   
+
+	}
+
+
+}

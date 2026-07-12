@@ -1,0 +1,78 @@
+public class GPTCloneBench  {
+
+  public CharSequence filter (CharSequence source, int start, int end, Spanned dest, int dstart, int dend)  {
+	
+    CharSequence res = super.filter (source, start, end, dest, dstart, dend);
+		
+    if (res != null)  {
+		
+        source = res;
+			
+        start = 0;
+			
+        end = res.length ();
+			
+    
+		}
+    int len = end - start;
+		
+    if (len == 0)  {
+		
+        return source;
+			
+    
+		}
+    int dlen = dest.length ();
+		
+    boolean foundDot = false;
+		
+    for (int i = 0;
+		 i < dstart;
+		 i++)  {
+		
+        if (dest.charAt (i) == '.') {
+			
+            if(dlen - (i + 1) + len > digits)  {
+				
+               return "";
+					 
+            
+				} else  {
+				
+                foundDot = true;
+					
+                break;
+					
+            
+				}
+        
+			}
+    
+		}
+    if(!foundDot)  {
+		
+        for (int i = start;
+			 i < end;
+			 ++i)  {
+			
+            if (source.charAt (i) == '.')  {
+				
+                if ((dlen - dend) + (end - (i + 1)) > digits)
+                    return "";
+					
+                else
+                    break;
+					
+            
+				}
+        
+			}
+    
+		}
+    return new SpannableStringBuilder (source, start, end);
+		
+
+	}
+
+
+}

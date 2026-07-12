@@ -1,0 +1,36 @@
+public class GPTCloneBench  {
+
+public void actionPerformed(ActionEvent e)  {
+	
+    long currentTime = System.currentTimeMillis();
+		
+    long distance = currentTime - startTime;
+		
+    float progress = ((float) distance) / RUN_TIME;
+		
+    linePoint = new Point(getWidth() / 2, Math.round(getHeight() * (progress * 2)));
+		    if(progress > 1f)  {
+		
+        ((Timer) e.getSource()).stop();
+			
+        linePoint = null;
+			
+        ballPoint = null;
+			
+    
+		}
+    else if(progress >= 0.5f)  {
+		
+        linePoint.y = getHeight() - linePoint.y + getHeight();
+			
+        ballPoint.y = linePoint.y;
+			
+    
+		}
+    repaint();
+		
+
+	}
+
+
+}

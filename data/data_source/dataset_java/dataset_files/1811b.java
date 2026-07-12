@@ -1,0 +1,34 @@
+public class GPTCloneBench  {
+
+public void actionPerformed (ActionEvent e)  {
+	
+    System.out.println ();
+		
+    System.out.println ("Create Dialog");
+		
+    JDialog dialog = new JDialog ();
+		
+    dialog.getContentPane ().setLayout (null);
+		
+    for (int i = 0;
+		
+    i < 250;
+		 i ++)  {
+		
+        dialog.add (new JTextField ("new text"));
+			
+    
+		}
+    dialog.setTitle ("Dialog " + count ++);
+		
+    dialog.setLocation (count * 40, count * 40);
+		
+    dialog.setVisible (true);
+		
+    System.out.println ("\tCreated " + dialog.getTitle ());
+		
+
+	}
+
+
+}

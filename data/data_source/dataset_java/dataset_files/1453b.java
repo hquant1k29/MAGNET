@@ -1,0 +1,27 @@
+public class GPTCloneBench  {
+
+ private static boolean hasDateExpired (int days, java.util.Date savedDate) throws ParseException  {
+	
+    SimpleDateFormat dateFormatLocal = new SimpleDateFormat ("yyyy-MMM-dd HH:mm:ss");
+		
+    Date dateTimeLocal = dateFormatLocal.parse (dateFormatLocal.format (savedDate));
+		
+    SimpleDateFormat dateFormatUtc = new SimpleDateFormat ("yyyy-MMM-dd HH:mm:ss");
+		
+    dateFormatUtc.setTimeZone (TimeZone.getTimeZone ("UTC"));
+		
+    Date dateTimeUtc = dateFormatUtc.parse (dateFormatUtc.format (new Date ()));
+		
+    long expires = dateTimeLocal.getTime () + (DAY_IN_MS * days);
+		
+    Date expiresDate = new Date (expires);
+		
+    System.out.println ("savedDate \t\t" + savedDate + "\nexpiresDate \t" + expiresDate);
+		
+    return savedDate.before (expiresDate);
+		
+
+	}
+
+
+}

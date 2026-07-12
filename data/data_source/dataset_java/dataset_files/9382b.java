@@ -1,0 +1,41 @@
+public class GPTCloneBench  {
+
+public synchronized void run ()  {
+	
+    int i = 2;
+		
+    while (i < 50)  {
+		
+        synchronized (s)  {
+			
+            while (s.getState () != 1)  {
+				
+                s.wait ();
+					
+            
+				}
+        
+			}
+        synchronized (s)  {
+			
+            System.out.println ("t2 " + i);
+				
+            s.setState (2);
+				
+            i = i + 3;
+				
+        
+			}
+        synchronized (s)  {
+			
+            s.notifyAll ();
+				
+        
+			}
+    
+		}
+
+	}
+
+
+}

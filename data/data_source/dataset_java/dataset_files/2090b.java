@@ -1,0 +1,35 @@
+public class GPTCloneBench  {
+
+ public int read () throws IOException  {
+	 
+   if (currentFilePos == 0 && currentBufferPos == -1 && currentLineReadPos == -1)  {
+		 
+    return -1;
+			 
+   
+		} 
+   if (!lineBuffered)  {
+		 
+    fillLineBuffer();
+			 
+   
+		} 
+   if (lineBuffered)  {
+		 
+    if (currentLineReadPos == 0)  {
+			 
+     lineBuffered = false;
+				 
+    
+			} 
+    return (int)currentLine[currentLineReadPos--];
+			 
+   
+		} 
+   return 0;
+		 
+
+	} 
+
+
+}

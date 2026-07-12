@@ -1,0 +1,31 @@
+public class GPTCloneBench  {
+
+public static void main (String[] args)  {
+	
+    int len = args.length;
+		
+    if (len == 0)  {
+		
+        System.out.println ("ERROR: Please input a value of 1-5");
+			
+        System.exit (0);
+			
+    
+		}
+    for (int i = 1;
+		 i <= len;
+		 i ++)  {
+		
+        for (int j = 1;
+			 j <= i;
+			 j ++) System.out.printf ("*");
+			
+        System.out.println ();
+			
+    
+		}
+
+	}
+
+
+}

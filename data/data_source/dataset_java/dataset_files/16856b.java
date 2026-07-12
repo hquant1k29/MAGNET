@@ -1,0 +1,33 @@
+public class GPTCloneBench  {
+
+ public void run()  {
+	
+    try  {
+		
+        int i = 0;
+			
+        do  {
+			
+            if (i < 2)  {
+				
+                System.out.println("toe");
+					
+                i++;
+					
+            
+				}
+        
+			} while (i < 2);
+			
+    
+		} catch (Exception e)  {
+		
+        e.getStackTrace();
+			
+    
+		}
+
+	}
+
+
+}

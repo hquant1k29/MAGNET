@@ -1,0 +1,34 @@
+public class GPTCloneBench  {
+
+ public static double[][] amountOTP (double[][] a, int x) 
+ {
+	
+   // Declare a new double array 
+   double[][] b = new double[x][x];
+		   // Use Math.min to set x correctly
+   x = Math.min (x, a.length);
+		   // Create a for loop to go through each element in array a
+   for (int i = 0;
+		 i < x;
+		 i++) 
+    {
+		
+      for (int j = 0;
+			 j < x;
+			 j++) 
+       {
+			
+         // Assign values from a to b
+         b[i][j] = a[i][j];
+				
+      
+			}
+   
+		}   // Return the filled double array
+   return b;
+		
+
+	}
+
+
+}

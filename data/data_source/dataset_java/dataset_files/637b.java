@@ -1,0 +1,50 @@
+public class GPTCloneBench  {
+
+public int solution (int X, int [] B)  {
+	
+    int size = B.length;
+		
+    int [] check = new int [X];
+		
+    int cmp = 0;
+		
+    int time = - 1;
+		
+    for (int x = 0;
+		
+    x < size;
+		 x ++)  {
+		
+        int temp = B [x];
+			
+        if (temp <= X)  {
+			
+            if (check [temp - 1] > 0)  {
+				
+                continue;
+					
+            
+				}
+            check [temp - 1] ++;
+				
+            cmp ++;
+				
+        
+			}
+        if (cmp == X)  {
+			
+            time = x;
+				
+            break;
+				
+        
+			}
+    
+		}
+    return time;
+		
+
+	}
+
+
+}

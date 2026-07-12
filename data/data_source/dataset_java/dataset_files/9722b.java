@@ -1,0 +1,42 @@
+public class GPTCloneBench  {
+
+public IntList get (int i)  {
+	
+    if (i < 0)  {
+		
+        throw new IndexOutOfBoundsException ("Index is negative!");
+			
+    
+		}
+    if (i == 0)  {
+		
+        return this;
+			
+    
+		} else  {
+		
+        IntList current = this;
+			
+        while (i > 0)  {
+			
+            current = current.next;
+				
+            i--;
+				
+            if (current == null)  {
+				
+                throw new IndexOutOfBoundsException ("Index exceeds bounds");
+					
+            
+				}
+        
+			}
+        return current;
+			
+    
+		}
+
+	}
+
+
+}

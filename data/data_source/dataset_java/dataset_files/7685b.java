@@ -1,0 +1,56 @@
+public class GPTCloneBench  {
+
+ public void registerModule (HttpServletRequest req, ModuleType moduleType)  {
+	
+	LOGGER.debug ("Registering New Module - " + moduleType.name ());
+		
+    try  {
+		
+        if (req.getParts ().isEmpty () || req.getParameterMap ().isEmpty ())  {
+			
+            LOGGER.error ("The rest request is empty. Nothing to register");
+				
+        
+			} else  {
+			
+            ModuleEntityDao moduleEntityDao = new ModuleEntityGenerator ().get(req, moduleType);
+				
+            if (moduleEntityDao == null)  {
+				
+                LOGGER.error ("The BA object is null. Cannot register");
+					
+            
+				} else  {
+				
+                if (processRegistryDal.getModule (moduleType, moduleEntityDao.getId ()) == null)  {
+					
+                    processRegistryDal.addNewModule (moduleEntityDao);
+						
+                
+					} else  {
+					                                                                                                                                                                        
+                    processRegistryDal.updateModule(moduleEntityDao);
+						
+                
+					}
+            
+				}
+        
+			}
+    
+		} catch (IOException ioe)  {
+		
+        LOGGER.error ("IO Error\n" + ioe.getMessage ());
+			
+    
+		} catch (ServletException se)  {
+		
+        LOGGER.error ("Servlet Error\n" + se.getMessage ());
+			
+    
+		}
+
+	}
+
+
+}

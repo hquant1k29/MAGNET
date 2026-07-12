@@ -1,0 +1,40 @@
+public class GPTCloneBench  {
+
+public void onPageScrollStateChanged (int state)  {
+	
+    if (state == ViewPager.SCROLL_STATE_IDLE)  {
+		
+        PagerAdapter pagerAdapter = viewPager.getAdapter ();
+			
+        if (pagerAdapter != null)  {
+			
+            int itemCount = pagerAdapter.getCount ();
+				
+            if (itemCount < 2)  {
+				
+                return;
+					
+            
+				}
+            int index = viewPager.getCurrentItem ();
+				
+            if (index <= 1)  {
+				
+                viewPager.setCurrentItem (itemCount - 2, false);
+					
+            
+				} else if (index >= itemCount - 2)  {
+				
+                viewPager.setCurrentItem (1, false);
+					
+            
+				}
+        
+			}
+    
+		}
+
+	}
+
+
+}

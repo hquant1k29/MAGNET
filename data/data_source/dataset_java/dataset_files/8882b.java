@@ -1,0 +1,42 @@
+public class GPTCloneBench  {
+
+public int solution (int X, int [] A)  {
+	
+    int list [] = A;
+		
+    int searchedValue = X;
+		
+    int sumV = searchedValue * (searchedValue + 1) / 2;
+		
+    int sum = 0;
+		
+    int[] valuesUsed = new int[A.length];
+		
+    for (int iii = 0;
+		
+    iii < list.length;
+		 iii ++)  {
+		
+        if (list [iii] <= searchedValue && valuesUsed [iii] == 0)  {
+			
+            sum += list [iii];
+				
+            if (sum == sumV)  {
+				
+                return iii;
+					
+            
+				}
+            valuesUsed [iii] = 1;
+				
+        
+			}
+    
+		}
+    return - 1;
+		
+
+	}
+
+
+}

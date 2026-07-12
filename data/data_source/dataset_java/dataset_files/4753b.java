@@ -1,0 +1,47 @@
+public class GPTCloneBench  {
+
+  public int read() throws IOException  {
+	
+    if (currentPos < currentLineEnd)  {
+		
+        in.seek(currentPos ++);
+			
+        int readByte = in.readByte();
+			
+        return readByte;
+			
+    
+		} else if (currentPos > lastPosInFile && currentLineStart < currentLineEnd)  {
+		
+        travelToPreviousLine();
+			
+        if (lastChar != '\n' && lastChar != '\r')  {
+			
+            return '\n';
+				
+        
+			} else  {
+			
+            return read();
+				
+        
+			}
+    
+		} else if (currentPos < 0 )  {
+		
+        return -1;
+			
+    
+		} else  {
+		
+        travelToPreviousLine();
+			
+        return read();
+			
+    
+		}
+
+	}
+
+
+}

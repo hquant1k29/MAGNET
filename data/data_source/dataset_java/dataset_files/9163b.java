@@ -1,0 +1,27 @@
+public class GPTCloneBench  {
+
+Node reverse (Node n, Node p)  {
+	
+    if (n != null)  {
+		
+        if(n.next != null) {
+			
+            Node r = reverse (n.next, n);
+				
+            n.next = p;
+				
+            return r;
+				
+        
+			}
+        n.next = p;
+			
+    
+		}
+    return n;
+		
+
+	}
+
+
+}

@@ -1,0 +1,65 @@
+public class GPTCloneBench  {
+
+public static void main (String args []) throws java.io.IOException  {
+	
+    List < String > list = new Vector < String > ();
+		
+    list.add ("A");
+		
+    list.add ("B");
+		
+    list.add ("A");
+		
+    list.add ("B");
+		
+    list.add ("C");
+		
+    list.add ("D");
+		
+    Collections.sort (list);
+		
+    List < Vector < String > > arrays = new Vector < Vector < String > > ();
+		
+    int k = 0;
+		
+    for (int i = 0;
+		
+    i < list.size ();
+		)  {
+		
+        int count = Collections.frequency (list, list.get (i));
+			
+        arrays.add (new Vector < String > ());
+			
+        for (int j = 0;
+			
+        j < count;
+			 j ++)  {
+			
+            arrays.get (k).add (list.get (i));
+				
+        
+			}
+        i += count;
+			
+        k ++;
+			
+    
+		}
+    for (Vector < String > arr : arrays)  {
+		
+        for (String s : arr)  {
+			
+            System.out.print (s + " ");
+				
+        
+			}
+        System.out.println ();
+			
+    
+		}
+
+	}
+
+
+}

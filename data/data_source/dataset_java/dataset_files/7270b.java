@@ -1,0 +1,35 @@
+public class GPTCloneBench  {
+
+public static void main (String [] args) throws InterruptedException  {
+	
+    BlockingQueue < Long > expensiveObjects = new PriorityBlockingQueue < > ();
+		
+    expensiveObjects.put (100L);
+		
+    expensiveObjects.put (150L);
+		
+    expensiveObjects.put (200L);
+		
+    expensiveObjects.put (230L);
+		
+    ExecutorService executorService = Executors.newScheduledThreadPool (4);
+		
+    for (int i = 0;
+		 i < 4;
+		 i++)  {
+		
+        executorService.execute (new MyRunnable (expensiveObjects));
+			
+    
+		}
+    executorService.shutdown ();
+		
+    executorService.awaitTermination (5, TimeUnit.SECONDS);
+		
+    System.out.println ("Final: " + outputCount.get ());
+		
+
+	}
+
+
+}

@@ -1,0 +1,23 @@
+public class GPTCloneBench  {
+
+int findCombinationsCount (int amount, int coins [], int checkFromIndex)  {
+	
+    if (amount < 0 || checkFromIndex == coins.length) return 0;
+		
+    else if (amount == 0) return 1;
+		
+    else  {
+		
+        int withFirstCoin = findCombinationsCount (amount - coins [checkFromIndex], coins, checkFromIndex + 1);
+			
+        int withoutFirstCoin = findCombinationsCount (amount, coins, checkFromIndex);
+			
+        return withFirstCoin + withoutFirstCoin;
+			
+    
+		}
+
+	}
+
+
+}

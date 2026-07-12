@@ -1,0 +1,39 @@
+public class GPTCloneBench  {
+
+ public static void main (String args [])  {
+	 try  {
+		
+        Game game = new Jungle ();
+			
+        Thread t1 = new Thread (game);
+			
+        t1.start ();
+			
+        Thread.sleep (1000);
+			
+        game.setRunGame (false);
+			
+        Thread.sleep (1000);
+			
+        game = new Ludo ();
+			
+        Thread t2 = new Thread (game);
+			
+        t2.start ();
+			
+        Thread.sleep (1000);
+			
+        game.setRunGame (false);
+			
+    
+		} catch (Exception err)  {
+		
+       err.printStackTrace ();
+			
+    
+		}
+
+	}
+
+
+}

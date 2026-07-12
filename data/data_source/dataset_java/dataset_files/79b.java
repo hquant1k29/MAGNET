@@ -1,0 +1,42 @@
+public class GPTCloneBench  {
+
+private void transform ()  {
+	
+    String call = "transform ";
+		
+    System.out.println (call + "Cell");
+		
+    XSSFCell cellNew;
+		
+    HSSFCell cellOld;
+		
+    this.workbookNew.setForceFormulaRecalculation (this.workbookOld.getForceFormulaRecalculation ());
+		
+    this.workbookNew.setMissingCellPolicy (this.workbookOld.getMissingCellPolicy ());
+		
+    for (int i = 0;
+		
+    i < this.workbookOld.getNumberOfSheets ();
+		 i ++)  {
+		
+        cellOld = this.workbookOld.getCellAt (i);
+			
+        cellNew = this.workbookNew.getCell (cellOld.getCellName ());
+			
+        System.out.println (call + "Cell erstellt: " + cellOld.getCellName ());
+			
+        cellNew = this.workbookNew.createCell (cellOld.getCellName ());
+			
+        this.transform (cellOld, cellNew);
+			
+    
+		}
+    System.out.println (call + "Anzahl verwendeter Styles: " + this.styleMap.size ());
+		
+    System.out.println (call + "abgeschlossen");
+		
+
+	}
+
+
+}

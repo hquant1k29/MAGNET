@@ -1,0 +1,29 @@
+public class GPTCloneBench  {
+
+	public void paintComponent (Graphics g)  {
+	
+    super.paintComponent (g);
+		
+    Graphics2D g2D = (Graphics2D) g;
+		
+    g2D.setRenderingHint (RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+		
+    Font font = new Font ("Times New Roman", Font.BOLD, 10);
+		
+    String str = "Distance (m)";
+		
+    FontMetrics metrics = g.getFontMetrics (font);
+		
+    int width = metrics.stringWidth (str);
+		
+    int height = metrics.getHeight ();
+		
+    g2D.setFont (font);
+		
+    g2D.drawString (str, (getWidth () - width) / 2, 30);
+		
+
+	}
+
+
+}

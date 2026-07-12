@@ -1,0 +1,45 @@
+public class RankAndFileTester {
+
+
+
+
+
+
+
+	public static void main(String[] args) throws FileNotFoundException {
+
+
+
+		File inputFile = new File(args[0]);//take in file
+
+
+
+		RankAndFile t = new RankAndFile(inputFile);//parse it
+
+
+
+		for (int i=0; i < t.caseArray.length; i++){
+
+
+
+			System.out.println("Case #" + (i+1) + ": " + 
+
+
+
+					t.caseArray[i].evaluateCase());
+
+
+
+		}//evaluate it
+
+
+
+	}
+
+
+
+
+
+
+
+}

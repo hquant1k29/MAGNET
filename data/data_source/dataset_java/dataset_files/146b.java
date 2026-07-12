@@ -1,0 +1,29 @@
+public class GPTCloneBench  {
+
+public static void main (String arg [])  {
+	
+    Integer [] v1 =  {
+		1, - 10, 3, 9, 7, 99, - 25
+		};
+	Integer [] v2 =  {
+		1, - 10, 3, 9, 7, 99, - 25
+		};
+    double p_int = ArrayMath.ScalarProduct (v2, v1);
+		
+    Double [] v1_d =  {
+		1.1, - 10.5, 3.7, 9.98, 7.4, 9.9, - 2.5
+		};
+    Double [] v2_d =  {
+		1.1, - 10.5, 3.7, 9.98, 7.4, 9.9, - 2.5
+		};
+    Double p_double = ArrayMath.ScalarProduct (v2_d, v1_d);
+		
+    System.out.println ("p_int：" + p_int);
+		
+    System.out.println ("p_double：" + p_double);
+		
+
+	}
+
+
+}

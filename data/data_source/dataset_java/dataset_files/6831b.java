@@ -1,0 +1,36 @@
+public class GPTCloneBench  {
+
+ static void throwException (final String exClassName) throws CheckedException, UncheckedException  {
+	
+    try  {
+		
+        Class<?> clazz = Class.forName(exClassName);
+			
+        if (CheckedException.class.isAssignableFrom(clazz))  {
+			
+            throw newException(clazz.asSubclass(CheckedException.class));
+				
+        
+			} else if (UncheckedException.class.isAssignableFrom(clazz))  {
+			
+            throw newException(clazz.asSubclass(UncheckedException.class));
+				
+        
+			} else  {
+			
+            throw new InternalError (exClassName + " is not a valid exception type");
+				
+        
+			}
+    
+		} catch (ClassNotFoundException cnfe)  {
+		
+        throw new InternalError (exClassName, cnfe);
+			
+    
+		}
+
+	}
+
+
+}

@@ -1,0 +1,58 @@
+public class GPTCloneBench  {
+
+  public static void main (String [] args)  {
+	
+    int [] array =  {
+		1, 2, 3, 3, 2, 2, 4, 4, 5, 4
+		};
+    Map < Integer, Integer > counts = new HashMap < > ();
+		
+    for (Integer i : array)  {
+		
+        int count = counts.getOrDefault(i, 0);
+			
+        if(count == 0)  {
+			
+            counts.put(i, 1);
+				
+        
+			}
+        else  {
+			
+            counts.put(i, ++count);
+				
+        
+			}
+    
+		}
+    int minVal = Integer.MAX_VALUE;
+		
+    for (Integer key : counts.keySet())  {
+		
+        minVal = Math.min(minVal, counts.get(key));
+			
+    
+		}
+    List < Integer > minElements = new ArrayList < > ();
+		
+    for (Entry < Integer, Integer > entry : counts.entrySet ())  {
+		
+        if (entry.getValue () == minVal)  {
+			
+            minElements.add (entry.getKey ());
+				
+        
+			}
+    
+		}
+    for (Integer i : minElements)  {
+		
+        System.out.println ("Element: " + i + " Number of occurences: " + minVal);
+			
+    
+		}
+
+	}
+
+
+}

@@ -1,0 +1,33 @@
+public class GPTCloneBench  {
+
+public Object [] tokenizer (String value, String [] delimeters)  {
+	
+    List < String > list = new ArrayList < String > ();
+		
+    for (String s : delimeters)  {
+		
+        if (value.contains (s))  {
+			
+            String [] strArr = value.split ("\\" + s);
+				
+            for (String str : strArr)  {
+				
+                list.add (s);
+					
+                list.add (str);
+					
+            
+				}
+        
+			}
+    
+		}
+    Object [] newValues = list.toArray ();
+		
+    return newValues;
+		
+
+	}
+
+
+}
