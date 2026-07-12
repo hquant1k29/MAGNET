@@ -6,7 +6,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 import torch.optim as optim
-from sklearn.metrics import f1_score, precision_recall_curve, precision_score, recall_score
+from sklearn.metrics import confusion_matrix, f1_score, precision_recall_curve, precision_score, recall_score
 from torch import nn
 from tqdm import tqdm, trange
 
@@ -47,7 +47,8 @@ def _best_threshold(labels, scores, default=0.0):
     return float(thresholds[int(np.nanargmax(f1))])
 
 
-def evaluate_gmn(model, dataset, device, threshold=None, tune_threshold=False, description='Validation'):
+def evaluate_gmn(model, dataset, device, threshold=None, tune_threshold=False,
+                 description='Validation', confusion_matrix_path=None):
     was_training = model.training
     model.eval()
     labels, scores, samples = [], [], []
@@ -66,6 +67,38 @@ def evaluate_gmn(model, dataset, device, threshold=None, tune_threshold=False, d
         'f1': float(f1_score(labels, predictions, zero_division=0)),
         'samples': len(labels),
     }
+    matrix = confusion_matrix(labels, predictions, labels=[0, 1])
+    metrics['confusion_matrix'] = {
+        'labels': ['Non-clone', 'Clone'],
+        'tn': int(matrix[0, 0]),
+        'fp': int(matrix[0, 1]),
+        'fn': int(matrix[1, 0]),
+        'tp': int(matrix[1, 1]),
+    }
+    if confusion_matrix_path:
+        import matplotlib
+        matplotlib.use('Agg')
+        import matplotlib.pyplot as plt
+
+        figure, axis = plt.subplots(figsize=(6, 5))
+        image = axis.imshow(matrix, interpolation='nearest', cmap='Blues')
+        figure.colorbar(image, ax=axis)
+        axis.set(
+            xticks=[0, 1], yticks=[0, 1],
+            xticklabels=['Non-clone', 'Clone'],
+            yticklabels=['Non-clone', 'Clone'],
+            xlabel='Predicted label', ylabel='True label',
+            title='Clone detection confusion matrix'
+        )
+        cutoff = matrix.max() / 2.0 if matrix.size else 0
+        for row in range(2):
+            for column in range(2):
+                axis.text(column, row, str(matrix[row, column]), ha='center', va='center',
+                          color='white' if matrix[row, column] > cutoff else 'black')
+        figure.tight_layout()
+        figure.savefig(confusion_matrix_path, dpi=160, bbox_inches='tight')
+        plt.close(figure)
+        metrics['confusion_matrix_path'] = confusion_matrix_path
     clone_types = sorted({sample.clone_type for sample in samples if sample.clone_type != 'Non_Clone'})
     metrics['recall_by_clone_type'] = {}
     for clone_type in clone_types:
@@ -190,8 +223,11 @@ def train_gmn(MODEL_NAME, dataset, params, net_params, dirs):
 
     best_checkpoint = torch.load(os.path.join(root_ckpt_dir, 'best.pth'), map_location=device)
     model.load_state_dict(best_checkpoint['model_state_dict'])
-    test_metrics = evaluate_gmn(model, testset, device, threshold=best_checkpoint['threshold'],
-                                description='Final test')
+    matrix_path = os.path.splitext(write_file_name)[0] + '_confusion_matrix.png'
+    test_metrics = evaluate_gmn(
+        model, testset, device, threshold=best_checkpoint['threshold'],
+        description='Final test', confusion_matrix_path=matrix_path
+    )
     result = {
         'history': history,
         'best_epoch': int(best_checkpoint['epoch']),

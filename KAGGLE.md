@@ -10,7 +10,7 @@ dataset_files/
 In a Kaggle notebook cell:
 
 ```bash
-%pip install -q torch-geometric anytree colorlog einops javalang networkx scikit-learn tqdm tree_sitter treelib
+%pip install -q torch-geometric anytree colorlog einops javalang matplotlib networkx scikit-learn tqdm tree_sitter treelib
 
 export MAGNET_DATA_DIR=/kaggle/input/<dataset-name>/dataset_java
 export MAGNET_CACHE_DIR=/kaggle/working/magnet_cache

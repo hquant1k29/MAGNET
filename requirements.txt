@@ -2,6 +2,7 @@ anytree
 colorlog
 einops
 javalang
+matplotlib
 networkx
 numpy
 scikit-learn
